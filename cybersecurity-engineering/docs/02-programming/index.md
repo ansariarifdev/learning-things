@@ -15,63 +15,63 @@ Write, build, and test C, C++, and automation that makes ownership, parsing, and
 
 ### CSE-02-U01 C and modern C++
 
-Level 2. Lab: Build a C++20 library that reports parse errors without exceptions leaking across a C ABI.
+Level 2. Lab (CSE-02-U01-LAB, planned): Build a C++20 library that reports parse errors without exceptions leaking across a C ABI.
 
 - CSE-02-U01-L01 Objects, lifetimes, and undefined behavior (planned, 4 h)
 - CSE-02-U01-L02 Headers, ABIs, and error reporting (planned, 4 h)
 
 ### CSE-02-U02 RAII and memory ownership
 
-Level 2. Lab: ASan build of a deliberately local lifetime bug and its corrected form.
+Level 2. Lab (CSE-02-U02-LAB, planned): ASan build of a deliberately local lifetime bug and its corrected form.
 
 - CSE-02-U02-L01 Unique ownership and RAII (planned, 3 h)
 - CSE-02-U02-L02 Non-owning views and lifetime bugs (planned, 3 h)
 
 ### CSE-02-U03 Python automation
 
-Level 2. Lab: Parse a fixture of command output without invoking a shell.
+Level 2. Lab (CSE-02-U03-LAB, planned): Parse a fixture of command output without invoking a shell.
 
 - CSE-02-U03-L01 Modules, types, and failure handling (planned, 3 h)
 - CSE-02-U03-L02 Subprocess contracts and output parsing (planned, 3 h)
 
 ### CSE-02-U04 Bash and PowerShell
 
-Level 2. Lab: Test a Bash script against fixtures. PowerShell execution is blocked without Windows.
+Level 2. Lab (CSE-02-U04-LAB, planned): Test a Bash script against fixtures. PowerShell execution is blocked without Windows.
 
 - CSE-02-U04-L01 Bash, quoting, and least privilege (planned, 3 h)
 - CSE-02-U04-L02 PowerShell objects and remoting boundaries (planned, 3 h)
 
 ### CSE-02-U05 Sockets and protocol parsing
 
-Level 3. Lab: C++ parser with unit tests for adversarial frame fixtures.
+Level 3. Lab (CSE-02-U05-LAB, planned): C++ parser with unit tests for adversarial frame fixtures.
 
 - CSE-02-U05-L01 Framing, lengths, and partial reads (planned, 4 h)
 - CSE-02-U05-L02 Parser state machines (planned, 4 h)
 
 ### CSE-02-U06 Concurrency
 
-Level 3. Lab: TSan or a deterministic lock test, depending on toolchain support.
+Level 3. Lab (CSE-02-U06-LAB, planned): TSan or a deterministic lock test, depending on toolchain support.
 
 - CSE-02-U06-L01 Data races and the C++ memory model (planned, 4 h)
 - CSE-02-U06-L02 Cancellation, locks, and shutdown (planned, 3 h)
 
 ### CSE-02-U07 CMake and testing
 
-Level 2. Lab: Configure one lab with CMake when CMake is installed; otherwise record the host gap.
+Level 2. Lab (CSE-02-U07-LAB, planned): Configure one lab with CMake when CMake is installed; otherwise record the host gap.
 
 - CSE-02-U07-L01 CMake targets and reproducible flags (planned, 3 h)
 - CSE-02-U07-L02 CTest layout and failure reporting (planned, 2 h)
 
 ### CSE-02-U08 Sanitizers and profiling
 
-Level 3. Lab: Run ASan on a local bounds defect and confirm the patched test is clean.
+Level 3. Lab (CSE-02-U08-LAB, planned): Run ASan on a local bounds defect and confirm the patched test is clean.
 
 - CSE-02-U08-L01 ASan, UBSan, and what they do not see (planned, 3 h)
 - CSE-02-U08-L02 CPU cost and allocation cost (planned, 3 h)
 
 ### CSE-02-U09 Protocol parser capstone
 
-Level 4. Lab: Student capstone. Fuzz execution recorded only if a fuzzer is installed.
+Level 4. Lab (CSE-02-U09-LAB, planned): Student capstone. Fuzz execution recorded only if a fuzzer is installed.
 
 - CSE-02-U09-L01 Capstone brief: tested C++ parser and fuzz harness (planned, 12 h)
 

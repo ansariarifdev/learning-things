@@ -15,77 +15,77 @@ Assess isolated networks by understanding protocols first, then using read-only 
 
 ### CSE-03-U01 Ethernet and ARP
 
-Level 2. Lab: Capture loopback or a single owned lab segment. No gratuitous ARP injection.
+Level 2. Lab (CSE-03-U01-LAB, planned): Capture loopback or a single owned lab segment. No gratuitous ARP injection.
 
 - CSE-03-U01-L01 Frames, MAC addresses, and switching (planned, 3 h)
 - CSE-03-U01-L02 ARP trust and local segment failure modes (planned, 3 h)
 
 ### CSE-03-U02 IPv4, IPv6, and routing
 
-Level 2. Lab: Read-only route and address inspection.
+Level 2. Lab (CSE-03-U02-LAB, planned): Read-only route and address inspection.
 
 - CSE-03-U02-L01 Addressing and subnet boundaries (planned, 3 h)
 - CSE-03-U02-L02 Forwarding tables and IPv6 differences (planned, 3 h)
 
 ### CSE-03-U03 TCP, UDP, and ICMP
 
-Level 2. Lab: Connect to a local listener and record the TCP state transitions.
+Level 2. Lab (CSE-03-U03-LAB, planned): Connect to a local listener and record the TCP state transitions.
 
 - CSE-03-U03-L01 TCP state, retransmission, and resets (planned, 4 h)
 - CSE-03-U03-L02 UDP, ICMP, and error signaling (planned, 3 h)
 
 ### CSE-03-U04 DNS, DHCP, TLS, and SSH
 
-Level 3. Lab: Inspect a local certificate and an SSH host key. Do not probe external hosts.
+Level 3. Lab (CSE-03-U04-LAB, planned): Inspect a local certificate and an SSH host key. Do not probe external hosts.
 
 - CSE-03-U04-L01 DNS and DHCP trust (planned, 3 h)
 - CSE-03-U04-L02 TLS and SSH authentication (planned, 4 h)
 
 ### CSE-03-U05 Discovery and service enumeration
 
-Level 3. Lab: Enumerate services only on loopback or an owned lab allowlist.
+Level 3. Lab (CSE-03-U05-LAB, planned): Enumerate services only on loopback or an owned lab allowlist.
 
 - CSE-03-U05-L01 Scope, rate, and inventory purpose (planned, 3 h)
 - CSE-03-U05-L02 Interpreting service observations (planned, 3 h)
 
 ### CSE-03-U06 Packet analysis
 
-Level 3. Lab: Analyze a capture produced by the lab, stored in the repo as a fixture if regeneration needs privileges.
+Level 3. Lab (CSE-03-U06-LAB, planned): Analyze a capture produced by the lab, stored in the repo as a fixture if regeneration needs privileges.
 
 - CSE-03-U06-L01 Capture points and filter discipline (planned, 3 h)
 - CSE-03-U06-L02 Reading a small capture (planned, 4 h)
 
 ### CSE-03-U07 Wireless and VPN security
 
-Level 3. Lab: Diagram-only unless an owned access point or tunnel is available.
+Level 3. Lab (CSE-03-U07-LAB, planned): Diagram-only unless an owned access point or tunnel is available.
 
 - CSE-03-U07-L01 Wireless association and threat boundaries (planned, 3 h)
 - CSE-03-U07-L02 VPN tunnels and what they do not hide (planned, 3 h)
 
 ### CSE-03-U08 Segmentation and firewalls
 
-Level 3. Lab: Temporary local firewall change with mandatory rollback. Skip if the host firewall cannot be modified.
+Level 3. Lab (CSE-03-U08-LAB, planned): Temporary local firewall change with mandatory rollback. Skip if the host firewall cannot be modified.
 
 - CSE-03-U08-L01 Policy versus implementation (planned, 3 h)
 - CSE-03-U08-L02 Verifying a host firewall change (planned, 3 h)
 
 ### CSE-03-U09 IDS and IPS
 
-Level 3. Lab: Run a local rule engine if installed; otherwise specify the rule and mark execution blocked.
+Level 3. Lab (CSE-03-U09-LAB, planned): Run a local rule engine if installed; otherwise specify the rule and mark execution blocked.
 
 - CSE-03-U09-L01 Signatures, anomalies, and placement (planned, 3 h)
 - CSE-03-U09-L02 A local detection rule for a lab signal (planned, 4 h)
 
 ### CSE-03-U10 Protocol fuzzing
 
-Level 4. Lab: Fuzz the CSE-02 parser when a fuzzer is available.
+Level 4. Lab (CSE-03-U10-LAB, planned): Fuzz the CSE-02 parser when a fuzzer is available.
 
 - CSE-03-U10-L01 Harnesses, corpora, and oracles (planned, 4 h)
 - CSE-03-U10-L02 Crash triage and deduplication (planned, 4 h)
 
 ### CSE-03-U11 Network assessment capstone
 
-Level 4. Lab: Requires an isolated lab network defined by the student.
+Level 4. Lab (CSE-03-U11-LAB, planned): Requires an isolated lab network defined by the student.
 
 - CSE-03-U11-L01 Capstone brief: isolated network inventory (planned, 10 h)
 

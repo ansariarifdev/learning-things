@@ -16,70 +16,70 @@ Recover the behavior of binaries you compiled, using static and dynamic evidence
 
 ### CSE-09-U01 x86-64 and ARM64 assembly
 
-Level 3. Lab: Disassemble local objects. Cross compilation is blocked if the toolchain is absent.
+Level 3. Lab (CSE-09-U01-LAB, planned): Disassemble local objects. Cross compilation is blocked if the toolchain is absent.
 
 - CSE-09-U01-L01 AArch64 instructions used by compilers (planned, 4 h)
 - CSE-09-U01-L02 x86-64 instructions used by compilers (planned, 4 h)
 
 ### CSE-09-U02 ABI and calling conventions
 
-Level 3. Lab: LLDB or objdump on a local binary.
+Level 3. Lab (CSE-09-U02-LAB, planned): LLDB or objdump on a local binary.
 
 - CSE-09-U02-L01 AAPCS64 arguments and returns (planned, 3 h)
 - CSE-09-U02-L02 Stack frames and callee-saved registers (planned, 3 h)
 
 ### CSE-09-U03 ELF, PE, and Mach-O
 
-Level 3. Lab: Local Mach-O. ELF if a Linux toolchain is installed.
+Level 3. Lab (CSE-09-U03-LAB, planned): Local Mach-O. ELF if a Linux toolchain is installed.
 
 - CSE-09-U03-L01 Comparing object formats (planned, 3 h)
 - CSE-09-U03-L02 Mach-O on the authoring host (planned, 3 h)
 
 ### CSE-09-U04 Static analysis
 
-Level 3. Lab: Strip a local binary and recover one function.
+Level 3. Lab (CSE-09-U04-LAB, planned): Strip a local binary and recover one function.
 
 - CSE-09-U04-L01 Static recovery method (planned, 4 h)
 - CSE-09-U04-L02 Limits of static analysis (planned, 3 h)
 
 ### CSE-09-U05 Dynamic analysis
 
-Level 3. Lab: Local binary only.
+Level 3. Lab (CSE-09-U05-LAB, planned): Local binary only.
 
 - CSE-09-U05-L01 Observing a process you own (planned, 3 h)
 - CSE-09-U05-L02 Lightweight instrumentation (planned, 4 h)
 
 ### CSE-09-U06 GDB, LLDB, and WinDbg
 
-Level 3. Lab: LLDB required. GDB and WinDbg marked blocked if absent.
+Level 3. Lab (CSE-09-U06-LAB, planned): LLDB required. GDB and WinDbg marked blocked if absent.
 
 - CSE-09-U06-L01 LLDB workflow (planned, 3 h)
 - CSE-09-U06-L02 GDB and WinDbg when to switch (planned, 2 h)
 
 ### CSE-09-U07 Ghidra
 
-Level 3. Lab: Blocked until Ghidra is installed. Lesson text must not claim a session occurred.
+Level 3. Lab (CSE-09-U07-LAB, planned): Blocked until Ghidra is installed. Lesson text must not claim a session occurred.
 
 - CSE-09-U07-L01 Loading a binary you compiled (planned, 3 h)
 - CSE-09-U07-L02 Reading decompiler output critically (planned, 4 h)
 
 ### CSE-09-U08 Binary diffing
 
-Level 4. Lab: Two local builds.
+Level 4. Lab (CSE-09-U08-LAB, planned): Two local builds.
 
 - CSE-09-U08-L01 Diffing two builds (planned, 4 h)
 - CSE-09-U08-L02 Confirming a security patch (planned, 3 h)
 
 ### CSE-09-U09 Crash triage
 
-Level 4. Lab: Local toy program.
+Level 4. Lab (CSE-09-U09-LAB, planned): Local toy program.
 
 - CSE-09-U09-L01 Crash classes (planned, 3 h)
 - CSE-09-U09-L02 Minimizing a local crash (planned, 4 h)
 
 ### CSE-09-U10 Reverse engineering capstone
 
-Level 4. Lab: Student binary.
+Level 4. Lab (CSE-09-U10-LAB, planned): Student binary.
 
 - CSE-09-U10-L01 Capstone brief: document a self-compiled binary (planned, 10 h)
 

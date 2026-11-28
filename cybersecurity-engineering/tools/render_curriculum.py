@@ -83,10 +83,15 @@ def package_status(package) -> str:
         statuses.append(lesson_status(f"{unit_id}-LAB"))
         for lesson_index, _lesson in enumerate(unit["lessons"], start=1):
             statuses.append(lesson_status(f"{unit_id}-L{lesson_index:02d}"))
-    if any(item in {"tested", "drafted", "under_review", "technically_reviewed"} for item in statuses):
-        return "in_progress"
     if statuses and all(item == "complete" for item in statuses):
         return "complete"
+    if statuses and all(item == "blocked" for item in statuses):
+        return "blocked"
+    if any(
+        item in {"tested", "drafted", "under_review", "technically_reviewed", "complete", "blocked"}
+        for item in statuses
+    ):
+        return "in_progress"
     return "planned"
 
 
@@ -112,9 +117,17 @@ def render_package_index(package, package_index: int) -> str:
     lines.extend(["", "## Units", ""])
     for index, unit in enumerate(package["units"], start=1):
         unit_id = f"{package['id']}-U{index:02d}"
+        lab_id = f"{unit_id}-LAB"
+        lab_status = lesson_status(lab_id)
         lines.append(f"### {unit_id} {unit['title']}")
         lines.append("")
-        lines.append(f"Level {unit['level']}. Lab: {unit['lab']}")
+        lab_readme = ROOT / "labs" / package["slug"] / unit["slug"] / "README.md"
+        val_record = ROOT / "validation" / package["slug"] / f"{unit['slug']}.md"
+        lab_rel = f"../../labs/{package['slug']}/{unit['slug']}/README.md"
+        val_rel = f"../../validation/{package['slug']}/{unit['slug']}.md"
+        lab_text = f"[{lab_id}]({lab_rel})" if lab_readme.is_file() else lab_id
+        val_text = f" | [Validation]({val_rel})" if val_record.is_file() else ""
+        lines.append(f"Level {unit['level']}. Lab ({lab_text}, {lab_status}): {unit['lab']}{val_text}")
         lines.append("")
         for lesson_index, lesson in enumerate(unit["lessons"], start=1):
             lesson_id = f"{unit_id}-L{lesson_index:02d}"

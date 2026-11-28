@@ -16,77 +16,77 @@ Audit macOS applications and platform controls on Apple silicon, using this host
 
 ### CSE-06-U01 XNU, Mach, and BSD
 
-Level 3. Lab: Read-only inspection on the authoring Mac.
+Level 3. Lab (CSE-06-U01-LAB, planned): Read-only inspection on the authoring Mac.
 
 - CSE-06-U01-L01 Mach, BSD, and the unified kernel (planned, 4 h)
 - CSE-06-U01-L02 User-kernel boundaries on macOS (planned, 3 h)
 
 ### CSE-06-U02 ARM64
 
-Level 3. Lab: Disassemble a function from the architecture lab binary.
+Level 3. Lab (CSE-06-U02-LAB, planned): Disassemble a function from the architecture lab binary.
 
 - CSE-06-U02-L01 AArch64 state and Apple differences (planned, 4 h)
 - CSE-06-U02-L02 Apple silicon page size and implications (planned, 2 h)
 
 ### CSE-06-U03 Mach-O
 
-Level 3. Lab: Inspect the architecture lab binary.
+Level 3. Lab (CSE-06-U03-LAB, planned): Inspect the architecture lab binary.
 
 - CSE-06-U03-L01 Mach-O layout (planned, 3 h)
 - CSE-06-U03-L02 otool and llvm-objdump (planned, 3 h)
 
 ### CSE-06-U04 Code signing and notarization
 
-Level 3. Lab: codesign -dv on a binary you built, if Gatekeeper metadata exists.
+Level 3. Lab (CSE-06-U04-LAB, planned): codesign -dv on a binary you built, if Gatekeeper metadata exists.
 
 - CSE-06-U04-L01 Signatures, Team IDs, and hardened runtime (planned, 4 h)
 - CSE-06-U04-L02 Notarization and stapling (planned, 3 h)
 
 ### CSE-06-U05 SIP and Gatekeeper
 
-Level 3. Lab: Observe SIP status. Do not disable SIP.
+Level 3. Lab (CSE-06-U05-LAB, planned): Observe SIP status. Do not disable SIP.
 
 - CSE-06-U05-L01 SIP protected locations (planned, 3 h)
 - CSE-06-U05-L02 Gatekeeper assessment policy (planned, 3 h)
 
 ### CSE-06-U06 TCC and entitlements
 
-Level 3. Lab: Inspect a self-authored app. Do not bypass TCC.
+Level 3. Lab (CSE-06-U06-LAB, planned): Inspect a self-authored app. Do not bypass TCC.
 
 - CSE-06-U06-L01 TCC protected resources (planned, 3 h)
 - CSE-06-U06-L02 Entitlements on a self-signed app (planned, 4 h)
 
 ### CSE-06-U07 Keychain security model
 
-Level 3. Lab: Synthetic keychain item in a temporary keychain.
+Level 3. Lab (CSE-06-U07-LAB, planned): Synthetic keychain item in a temporary keychain.
 
 - CSE-06-U07-L01 Keychain items and ACLs (planned, 3 h)
 - CSE-06-U07-L02 Designing a lab secret (planned, 3 h)
 
 ### CSE-06-U08 Sandbox architecture
 
-Level 3. Lab: Compile and run a tiny sandboxed helper if the SDK supports it.
+Level 3. Lab (CSE-06-U08-LAB, planned): Compile and run a tiny sandboxed helper if the SDK supports it.
 
 - CSE-06-U08-L01 Seatbelt profiles (planned, 4 h)
 - CSE-06-U08-L02 Sandbox escape classes, conceptually (planned, 3 h)
 
 ### CSE-06-U09 LLDB analysis
 
-Level 3. Lab: LLDB session against the lab binary.
+Level 3. Lab (CSE-06-U09-LAB, planned): LLDB session against the lab binary.
 
 - CSE-06-U09-L01 LLDB on a binary you own (planned, 3 h)
 - CSE-06-U09-L02 Reading a local crash (planned, 4 h)
 
 ### CSE-06-U10 Logging and hardening
 
-Level 3. Lab: log show for a lab process, scoped and short.
+Level 3. Lab (CSE-06-U10-LAB, planned): log show for a lab process, scoped and short.
 
 - CSE-06-U10-L01 Unified logging (planned, 3 h)
 - CSE-06-U10-L02 A practical hardening set for a developer Mac (planned, 3 h)
 
 ### CSE-06-U11 macOS application capstone
 
-Level 4. Lab: Student-authored app.
+Level 4. Lab (CSE-06-U11-LAB, planned): Student-authored app.
 
 - CSE-06-U11-L01 Capstone brief: audit a self-authored macOS application (planned, 10 h)
 

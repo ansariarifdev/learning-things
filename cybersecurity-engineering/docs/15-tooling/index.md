@@ -15,77 +15,77 @@ Automate scoped assessment tasks with tested tools and structured output.
 
 ### CSE-15-U01 Nmap and Wireshark
 
-Level 3. Lab: Loopback or fixture pcap. Blocked if the tool is absent.
+Level 3. Lab (CSE-15-U01-LAB, planned): Loopback or fixture pcap. Blocked if the tool is absent.
 
 - CSE-15-U01-L01 Nmap as a scoped prober (planned, 3 h)
 - CSE-15-U01-L02 Wireshark display filters (planned, 3 h)
 
 ### CSE-15-U02 Burp Suite
 
-Level 3. Lab: Blocked if Burp is not installed.
+Level 3. Lab (CSE-15-U02-LAB, planned): Blocked if Burp is not installed.
 
 - CSE-15-U02-L01 Local intercept proxy (planned, 3 h)
 - CSE-15-U02-L02 Repeating a request you are allowed to send (planned, 3 h)
 
 ### CSE-15-U03 GDB and Ghidra
 
-Level 3. Lab: Prefer LLDB on this host.
+Level 3. Lab (CSE-15-U03-LAB, planned): Prefer LLDB on this host.
 
 - CSE-15-U03-L01 Where these tools fit (planned, 2 h)
 - CSE-15-U03-L02 Automating a local debugger check (planned, 4 h)
 
 ### CSE-15-U04 Sysinternals
 
-Level 3. Lab: Windows only.
+Level 3. Lab (CSE-15-U04-LAB, planned): Windows only.
 
 - CSE-15-U04-L01 Process, autoruns, and handle inspection (planned, 3 h)
 - CSE-15-U04-L02 Lab use (planned, 3 h)
 
 ### CSE-15-U05 Scapy
 
-Level 3. Lab: Blocked if Scapy or privileges are missing.
+Level 3. Lab (CSE-15-U05-LAB, planned): Blocked if Scapy or privileges are missing.
 
 - CSE-15-U05-L01 Crafting a packet to yourself (planned, 4 h)
 - CSE-15-U05-L02 Safety limits (planned, 2 h)
 
 ### CSE-15-U06 Static analysis
 
-Level 3. Lab: Local source.
+Level 3. Lab (CSE-15-U06-LAB, planned): Local source.
 
 - CSE-15-U06-L01 Compiler warnings as analyzers (planned, 3 h)
 - CSE-15-U06-L02 clang-tidy when available (planned, 3 h)
 
 ### CSE-15-U07 Fuzzers
 
-Level 4. Lab: Blocked if no fuzzer exists.
+Level 4. Lab (CSE-15-U07-LAB, planned): Blocked if no fuzzer exists.
 
 - CSE-15-U07-L01 Choosing a fuzzer (planned, 3 h)
 - CSE-15-U07-L02 A short local run (planned, 4 h)
 
 ### CSE-15-U08 Structured output parsing
 
-Level 3. Lab: Parser tests.
+Level 3. Lab (CSE-15-U08-LAB, planned): Parser tests.
 
 - CSE-15-U08-L01 JSON and XML tool output (planned, 3 h)
 - CSE-15-U08-L02 Partial and hostile output (planned, 3 h)
 
 ### CSE-15-U09 C++ tooling
 
-Level 3. Lab: CMake or clang++.
+Level 3. Lab (CSE-15-U09-LAB, planned): CMake or clang++.
 
 - CSE-15-U09-L01 A C++ command line utility (planned, 5 h)
 - CSE-15-U09-L02 Tests for the utility (planned, 3 h)
 
 ### CSE-15-U10 Test automation
 
-Level 3. Lab: Python or CTest runner.
+Level 3. Lab (CSE-15-U10-LAB, planned): Python or CTest runner.
 
 - CSE-15-U10-L01 Test layout (planned, 3 h)
 - CSE-15-U10-L02 A local runner (planned, 3 h)
 
 ### CSE-15-U11 Toolkit capstone
 
-Level 4. Lab: Student toolkit.
+Level 4. Lab (CSE-15-U11-LAB, planned): Student toolkit.
 
 - CSE-15-U11-L01 Capstone brief: scoped assessment toolkit (planned, 12 h)
 

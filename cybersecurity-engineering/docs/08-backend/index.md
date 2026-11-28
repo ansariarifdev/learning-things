@@ -16,84 +16,84 @@ Test authorization and transaction invariants in a synthetic multi-tenant servic
 
 ### CSE-08-U01 REST, GraphQL, gRPC, and WebSockets
 
-Level 3. Lab: Local service.
+Level 3. Lab (CSE-08-U01-LAB, planned): Local service.
 
 - CSE-08-U01-L01 Interface styles and their attack surface (planned, 4 h)
 - CSE-08-U01-L02 Schemas and compatibility (planned, 3 h)
 
 ### CSE-08-U02 JWT, OAuth, and OIDC
 
-Level 3. Lab: Local identity fixture.
+Level 3. Lab (CSE-08-U02-LAB, planned): Local identity fixture.
 
 - CSE-08-U02-L01 Token structure and validation (planned, 4 h)
 - CSE-08-U02-L02 OAuth and OIDC roles (planned, 4 h)
 
 ### CSE-08-U03 Service identity
 
-Level 3. Lab: Local certificates.
+Level 3. Lab (CSE-08-U03-LAB, planned): Local certificates.
 
 - CSE-08-U03-L01 Workload identity (planned, 3 h)
 - CSE-08-U03-L02 Mutual TLS limits (planned, 3 h)
 
 ### CSE-08-U04 Multi-tenant isolation
 
-Level 4. Lab: Synthetic tenants.
+Level 4. Lab (CSE-08-U04-LAB, planned): Synthetic tenants.
 
 - CSE-08-U04-L01 Pooled and siloed tenancy (planned, 4 h)
 - CSE-08-U04-L02 Cross-tenant tests (planned, 4 h)
 
 ### CSE-08-U05 Database transactions
 
-Level 3. Lab: SQLite or Postgres if available.
+Level 3. Lab (CSE-08-U05-LAB, planned): SQLite or Postgres if available.
 
 - CSE-08-U05-L01 Isolation levels (planned, 4 h)
 - CSE-08-U05-L02 Authorization inside a transaction (planned, 3 h)
 
 ### CSE-08-U06 Payment state machines
 
-Level 4. Lab: Synthetic currency only.
+Level 4. Lab (CSE-08-U06-LAB, planned): Synthetic currency only.
 
 - CSE-08-U06-L01 States, refunds, and ledger entries (planned, 4 h)
 - CSE-08-U06-L02 Invariant tests (planned, 3 h)
 
 ### CSE-08-U07 Idempotency
 
-Level 3. Lab: Local API.
+Level 3. Lab (CSE-08-U07-LAB, planned): Local API.
 
 - CSE-08-U07-L01 Idempotency keys (planned, 3 h)
 - CSE-08-U07-L02 Key scope and tenant binding (planned, 3 h)
 
 ### CSE-08-U08 Webhooks
 
-Level 3. Lab: Local sender and receiver.
+Level 3. Lab (CSE-08-U08-LAB, planned): Local sender and receiver.
 
 - CSE-08-U08-L01 Signature verification (planned, 3 h)
 - CSE-08-U08-L02 Replay and ordering (planned, 3 h)
 
 ### CSE-08-U09 Queues and caches
 
-Level 3. Lab: In-process queue.
+Level 3. Lab (CSE-08-U09-LAB, planned): In-process queue.
 
 - CSE-08-U09-L01 Queue trust (planned, 3 h)
 - CSE-08-U09-L02 Cache poisoning and tenancy (planned, 3 h)
 
 ### CSE-08-U10 Business logic
 
-Level 4. Lab: Local workflow.
+Level 4. Lab (CSE-08-U10-LAB, planned): Local workflow.
 
 - CSE-08-U10-L01 Invariants that are not input validation (planned, 4 h)
 - CSE-08-U10-L02 Limits, quotas, and abuse cases (planned, 3 h)
 
 ### CSE-08-U11 Distributed tracing
 
-Level 3. Lab: Local trace exporter.
+Level 3. Lab (CSE-08-U11-LAB, planned): Local trace exporter.
 
 - CSE-08-U11-L01 Traces and baggage (planned, 3 h)
 - CSE-08-U11-L02 Using a trace in an assessment (planned, 3 h)
 
 ### CSE-08-U12 Multi-tenant service capstone
 
-Level 4. Lab: Student service. A later generation pass may add a starter tree, not a solved audit.
+Level 4. Lab (CSE-08-U12-LAB, planned): Student service. A later generation pass may add a starter tree, not a solved audit.
 
 - CSE-08-U12-L01 Capstone brief: synthetic SaaS invariants (planned, 16 h)
 

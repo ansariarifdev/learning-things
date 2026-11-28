@@ -16,77 +16,77 @@ Reason about Windows and Active Directory trust paths, and validate configuratio
 
 ### CSE-05-U01 NT architecture
 
-Level 3. Lab: Conceptual plus any local Windows VM. Blocked on a Mac without a Windows guest.
+Level 3. Lab (CSE-05-U01-LAB, planned): Conceptual plus any local Windows VM. Blocked on a Mac without a Windows guest.
 
 - CSE-05-U01-L01 Kernel, subsystems, and sessions (planned, 3 h)
 - CSE-05-U01-L02 Trust boundaries on a single Windows host (planned, 3 h)
 
 ### CSE-05-U02 Processes, handles, and tokens
 
-Level 3. Lab: Requires Windows.
+Level 3. Lab (CSE-05-U02-LAB, planned): Requires Windows.
 
 - CSE-05-U02-L01 Primary tokens and impersonation (planned, 4 h)
 - CSE-05-U02-L02 Integrity levels and UI isolation (planned, 3 h)
 
 ### CSE-05-U03 SIDs, ACLs, and privileges
 
-Level 3. Lab: ACL fixture review. No privilege-escalation procedure.
+Level 3. Lab (CSE-05-U03-LAB, planned): ACL fixture review. No privilege-escalation procedure.
 
 - CSE-05-U03-L01 DACLs and inheritance (planned, 4 h)
 - CSE-05-U03-L02 Privileges versus rights (planned, 3 h)
 
 ### CSE-05-U04 PE format
 
-Level 3. Lab: Parse a PE you compiled, or a fixture header if no Windows compiler exists.
+Level 3. Lab (CSE-05-U04-LAB, planned): Parse a PE you compiled, or a fixture header if no Windows compiler exists.
 
 - CSE-05-U04-L01 PE headers and sections (planned, 3 h)
 - CSE-05-U04-L02 What the loader resolves (planned, 3 h)
 
 ### CSE-05-U05 NTLM and Kerberos
 
-Level 3. Lab: Diagram and fixture. No credential material from real domains.
+Level 3. Lab (CSE-05-U05-LAB, planned): Diagram and fixture. No credential material from real domains.
 
 - CSE-05-U05-L01 NTLM properties and relay risk (planned, 4 h)
 - CSE-05-U05-L02 Kerberos tickets and PAC trust (planned, 4 h)
 
 ### CSE-05-U06 Forests, trusts, and GPOs
 
-Level 4. Lab: Synthetic directory data. No production directory queries.
+Level 4. Lab (CSE-05-U06-LAB, planned): Synthetic directory data. No production directory queries.
 
 - CSE-05-U06-L01 Domains, forests, and trusts (planned, 4 h)
 - CSE-05-U06-L02 GPO application and failure modes (planned, 3 h)
 
 ### CSE-05-U07 SMB, RPC, and LDAP
 
-Level 4. Lab: Isolated lab only.
+Level 4. Lab (CSE-05-U07-LAB, planned): Isolated lab only.
 
 - CSE-05-U07-L01 Protocol roles and sensitive operations (planned, 4 h)
 - CSE-05-U07-L02 Exposure review on an isolated lab (planned, 3 h)
 
 ### CSE-05-U08 PowerShell
 
-Level 3. Lab: Requires Windows PowerShell.
+Level 3. Lab (CSE-05-U08-LAB, planned): Requires Windows PowerShell.
 
 - CSE-05-U08-L01 Language, execution policy, and logging (planned, 3 h)
 - CSE-05-U08-L02 Constrained language and JEA (planned, 3 h)
 
 ### CSE-05-U09 Configuration and trust-path assessment
 
-Level 4. Lab: Offline graph of synthetic ACLs.
+Level 4. Lab (CSE-05-U09-LAB, planned): Offline graph of synthetic ACLs.
 
 - CSE-05-U09-L01 Building a permission graph (planned, 4 h)
 - CSE-05-U09-L02 Validating a fix (planned, 4 h)
 
 ### CSE-05-U10 ETW, Sysmon, and hardening
 
-Level 3. Lab: Requires Windows telemetry. Otherwise the lesson stays at fixture level.
+Level 3. Lab (CSE-05-U10-LAB, planned): Requires Windows telemetry. Otherwise the lesson stays at fixture level.
 
 - CSE-05-U10-L01 ETW providers and Sysmon (planned, 4 h)
 - CSE-05-U10-L02 Local hardening priorities (planned, 3 h)
 
 ### CSE-05-U11 Active Directory capstone
 
-Level 4. Lab: Requires a synthetic AD lab.
+Level 4. Lab (CSE-05-U11-LAB, planned): Requires a synthetic AD lab.
 
 - CSE-05-U11-L01 Capstone brief: synthetic domain permission map (planned, 12 h)
 

@@ -16,84 +16,84 @@ Assess cloud and container configuration with local substitutes where no cloud a
 
 ### CSE-12-U01 AWS, Azure, and GCP architecture
 
-Level 3. Lab: Diagram and fixture policies.
+Level 3. Lab (CSE-12-U01-LAB, planned): Diagram and fixture policies.
 
 - CSE-12-U01-L01 Account, project, and network maps (planned, 4 h)
 - CSE-12-U01-L02 What a local lab can and cannot represent (planned, 2 h)
 
 ### CSE-12-U02 IAM
 
-Level 3. Lab: Fixture JSON or YAML. No live account required.
+Level 3. Lab (CSE-12-U02-LAB, planned): Fixture JSON or YAML. No live account required.
 
 - CSE-12-U02-L01 Policy evaluation (planned, 4 h)
 - CSE-12-U02-L02 Reviewing a synthetic policy (planned, 4 h)
 
 ### CSE-12-U03 Network boundaries
 
-Level 3. Lab: Diagram or local container network.
+Level 3. Lab (CSE-12-U03-LAB, planned): Diagram or local container network.
 
 - CSE-12-U03-L01 Private networks and public edges (planned, 3 h)
 - CSE-12-U03-L02 Private service access (planned, 3 h)
 
 ### CSE-12-U04 Object storage
 
-Level 3. Lab: Fixture policy.
+Level 3. Lab (CSE-12-U04-LAB, planned): Fixture policy.
 
 - CSE-12-U04-L01 Buckets, objects, and public access (planned, 3 h)
 - CSE-12-U04-L02 Encryption and key ownership (planned, 3 h)
 
 ### CSE-12-U05 Docker
 
-Level 3. Lab: Local engine if installed. Otherwise fixture review and blocked execution.
+Level 3. Lab (CSE-12-U05-LAB, planned): Local engine if installed. Otherwise fixture review and blocked execution.
 
 - CSE-12-U05-L01 Images, containers, and the daemon (planned, 3 h)
 - CSE-12-U05-L02 Runtime configuration review (planned, 4 h)
 
 ### CSE-12-U06 Kubernetes
 
-Level 4. Lab: kind or minikube if present.
+Level 4. Lab (CSE-12-U06-LAB, planned): kind or minikube if present.
 
 - CSE-12-U06-L01 API objects and RBAC (planned, 4 h)
 - CSE-12-U06-L02 Pod security (planned, 4 h)
 
 ### CSE-12-U07 CI/CD
 
-Level 3. Lab: Fixture pipeline.
+Level 3. Lab (CSE-12-U07-LAB, planned): Fixture pipeline.
 
 - CSE-12-U07-L01 Pipeline trust (planned, 3 h)
 - CSE-12-U07-L02 Pipeline permissions (planned, 3 h)
 
 ### CSE-12-U08 Secrets management
 
-Level 3. Lab: Local env file ignored by git.
+Level 3. Lab (CSE-12-U08-LAB, planned): Local env file ignored by git.
 
 - CSE-12-U08-L01 Secret storage (planned, 3 h)
 - CSE-12-U08-L02 Rotation and consumers (planned, 3 h)
 
 ### CSE-12-U09 Infrastructure as code
 
-Level 3. Lab: Fixture plan.
+Level 3. Lab (CSE-12-U09-LAB, planned): Fixture plan.
 
 - CSE-12-U09-L01 Reviewing a plan (planned, 4 h)
 - CSE-12-U09-L02 Policy as code (planned, 3 h)
 
 ### CSE-12-U10 Logging
 
-Level 3. Lab: Fixture events.
+Level 3. Lab (CSE-12-U10-LAB, planned): Fixture events.
 
 - CSE-12-U10-L01 Control-plane and data-plane logs (planned, 3 h)
 - CSE-12-U10-L02 Retention and access to logs (planned, 2 h)
 
 ### CSE-12-U11 Configuration assessment
 
-Level 4. Lab: Fixture or local containers.
+Level 4. Lab (CSE-12-U11-LAB, planned): Fixture or local containers.
 
 - CSE-12-U11-L01 Assessment method (planned, 3 h)
 - CSE-12-U11-L02 Writing the configuration finding (planned, 3 h)
 
 ### CSE-12-U12 Cloud capstone
 
-Level 4. Lab: Student environment.
+Level 4. Lab (CSE-12-U12-LAB, planned): Student environment.
 
 - CSE-12-U12-L01 Capstone brief: sandbox or local container audit (planned, 10 h)
 

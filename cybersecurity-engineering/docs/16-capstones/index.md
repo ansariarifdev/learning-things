@@ -18,55 +18,55 @@ Complete unseen-style assessments that combine earlier packages. Briefs do not i
 
 ### CSE-16-U01 Network assessment
 
-Level 4. Lab: Student-provided isolated lab.
+Level 4. Lab (CSE-16-U01-LAB, planned): Student-provided isolated lab.
 
 - CSE-16-U01-L01 Assessment brief: isolated network (planned, 8 h)
 
 ### CSE-16-U02 Linux assessment
 
-Level 4. Lab: Linux VM.
+Level 4. Lab (CSE-16-U02-LAB, planned): Linux VM.
 
 - CSE-16-U02-L01 Assessment brief: Linux host (planned, 8 h)
 
 ### CSE-16-U03 Windows assessment
 
-Level 4. Lab: Windows VM.
+Level 4. Lab (CSE-16-U03-LAB, planned): Windows VM.
 
 - CSE-16-U03-L01 Assessment brief: Windows host (planned, 8 h)
 
 ### CSE-16-U04 Web and API assessment
 
-Level 4. Lab: Local app.
+Level 4. Lab (CSE-16-U04-LAB, planned): Local app.
 
 - CSE-16-U04-L01 Assessment brief: local web and API (planned, 10 h)
 
 ### CSE-16-U05 Cloud assessment
 
-Level 4. Lab: Sandbox or local substitute.
+Level 4. Lab (CSE-16-U05-LAB, planned): Sandbox or local substitute.
 
 - CSE-16-U05-L01 Assessment brief: sandbox or containers (planned, 8 h)
 
 ### CSE-16-U06 AI agent assessment
 
-Level 5. Lab: Local agent.
+Level 5. Lab (CSE-16-U06-LAB, planned): Local agent.
 
 - CSE-16-U06-L01 Assessment brief: local agent (planned, 8 h)
 
 ### CSE-16-U07 Binary research
 
-Level 5. Lab: Toy binary.
+Level 5. Lab (CSE-16-U07-LAB, planned): Toy binary.
 
 - CSE-16-U07-L01 Assessment brief: toy binary (planned, 10 h)
 
 ### CSE-16-U08 Integrated detection exercise
 
-Level 5. Lab: Local telemetry.
+Level 5. Lab (CSE-16-U08-LAB, planned): Local telemetry.
 
 - CSE-16-U08-L01 Assessment brief: detection exercise (planned, 10 h)
 
 ### CSE-16-U09 Portfolio capstone
 
-Level 5. Lab: Across prior labs.
+Level 5. Lab (CSE-16-U09-LAB, planned): Across prior labs.
 
 - CSE-16-U09-L01 Portfolio brief (planned, 16 h)
 

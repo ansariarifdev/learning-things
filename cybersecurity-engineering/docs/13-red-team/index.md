@@ -18,77 +18,77 @@ Plan scoped simulations, map technique classes to detection, and verify remediat
 
 ### CSE-13-U01 Rules of engagement
 
-Level 3. Lab: Write a lab ROE for a loopback exercise.
+Level 3. Lab (CSE-13-U01-LAB, planned): Write a lab ROE for a loopback exercise.
 
 - CSE-13-U01-L01 Scope, targets, and stop conditions (planned, 3 h)
 - CSE-13-U01-L02 Safety, data, and emergency stop (planned, 3 h)
 
 ### CSE-13-U02 Threat modeling
 
-Level 3. Lab: Model the foundations client/server.
+Level 3. Lab (CSE-13-U02-LAB, planned): Model the foundations client/server.
 
 - CSE-13-U02-L01 Data-flow and STRIDE (planned, 4 h)
 - CSE-13-U02-L02 Prioritizing threats (planned, 3 h)
 
 ### CSE-13-U03 MITRE ATT&CK as a language
 
-Level 3. Lab: Map one lab detection to a technique ID after checking the ATT&CK site.
+Level 3. Lab (CSE-13-U03-LAB, planned): Map one lab detection to a technique ID after checking the ATT&CK site.
 
 - CSE-13-U03-L01 Tactics, techniques, and procedures (planned, 3 h)
 - CSE-13-U03-L02 Coverage statements (planned, 3 h)
 
 ### CSE-13-U04 Attack-path graphs
 
-Level 4. Lab: Synthetic graph.
+Level 4. Lab (CSE-13-U04-LAB, planned): Synthetic graph.
 
 - CSE-13-U04-L01 Edges as permissions and trust (planned, 4 h)
 - CSE-13-U04-L02 Cuts and fixes (planned, 3 h)
 
 ### CSE-13-U05 Controlled simulation design
 
-Level 4. Lab: Generate a synthetic authentication-failure burst locally.
+Level 4. Lab (CSE-13-U05-LAB, planned): Generate a synthetic authentication-failure burst locally.
 
 - CSE-13-U05-L01 Simulation design (planned, 4 h)
 - CSE-13-U05-L02 Limits of simulation (planned, 3 h)
 
 ### CSE-13-U06 Research privacy and accountability
 
-Level 3. Lab: Write a data-handling note.
+Level 3. Lab (CSE-13-U06-LAB, planned): Write a data-handling note.
 
 - CSE-13-U06-L01 Protecting engagement data (planned, 3 h)
 - CSE-13-U06-L02 Accountability (planned, 2 h)
 
 ### CSE-13-U07 Evidence handling
 
-Level 3. Lab: Hash a lab note.
+Level 3. Lab (CSE-13-U07-LAB, planned): Hash a lab note.
 
 - CSE-13-U07-L01 What to collect (planned, 3 h)
 - CSE-13-U07-L02 Integrity of notes (planned, 3 h)
 
 ### CSE-13-U08 Detection engineering
 
-Level 4. Lab: Local rule over a fixture log.
+Level 4. Lab (CSE-13-U08-LAB, planned): Local rule over a fixture log.
 
 - CSE-13-U08-L01 Detection requirements (planned, 4 h)
 - CSE-13-U08-L02 True positive and true negative (planned, 3 h)
 
 ### CSE-13-U09 Purple teaming
 
-Level 4. Lab: Local log fixture.
+Level 4. Lab (CSE-13-U09-LAB, planned): Local log fixture.
 
 - CSE-13-U09-L01 Hypothesis, signal, and gap (planned, 4 h)
 - CSE-13-U09-L02 Tuning without hiding the behavior (planned, 3 h)
 
 ### CSE-13-U10 Rollback and reporting
 
-Level 3. Lab: Report template filled with lab data.
+Level 3. Lab (CSE-13-U10-LAB, planned): Report template filled with lab data.
 
 - CSE-13-U10-L01 Rollback (planned, 3 h)
 - CSE-13-U10-L02 Simulation report (planned, 4 h)
 
 ### CSE-13-U11 Simulation capstone
 
-Level 5. Lab: Student lab.
+Level 5. Lab (CSE-13-U11-LAB, planned): Student lab.
 
 - CSE-13-U11-L01 Capstone brief: lab simulation with telemetry (planned, 14 h)
 
