@@ -1,12 +1,14 @@
 # Cybersecurity Engineering Documentation Kit
 
-A generation specification, not a completed course. Start with `AGENTS.md`, then read `instructions/01-architecture.md` and select a package. Use the templates and generate one unit at a time. All testing is restricted to owned or explicitly authorized environments; demonstrations use isolated labs and synthetic data.
+A cybersecurity engineering curriculum. The package files under `packages/` are the source specifications. Generated lessons live under `docs/`, labs under `labs/`, and execution records under `validation/`. All testing is restricted to owned or explicitly authorized environments. Demonstrations use isolated labs and synthetic data.
+
+Current progress is in [PROGRESS.md](PROGRESS.md). Resume from [SESSION-HANDOFF.md](SESSION-HANDOFF.md). The lesson map is [CURRICULUM-MANIFEST.yaml](CURRICULUM-MANIFEST.yaml). The readable entry point is [docs/index.md](docs/index.md).
 
 ## Quick start
-1. Extract this repository and open it in your coding agent.
-2. Ask it to read AGENTS.md and generate a manifest for the first package.
-3. Approve the manifest, then generate and validate one unit at a time.
-4. Keep generated lessons under `docs/`, source under `labs/`, and evidence under `validation/`.
+1. Read `AGENTS.md`, `PROGRESS.md`, and `SESSION-HANDOFF.md`.
+2. Continue with the next unit whose prerequisites are satisfied.
+3. Keep generated lessons under `docs/`, source under `labs/`, and evidence under `validation/`.
+4. Do not mark a lesson tested unless the validation record names a command that ran.
 
 ## Navigation
 - [Computer science foundations](packages/01-foundations.md)

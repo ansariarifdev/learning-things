@@ -1,0 +1,4410 @@
+schema_version: 1
+updated: 2026-11-28
+source: tools/curriculum_data.py
+notes:
+  - "Statuses tested and complete require an execution record in validation/."
+  - "Offensive demonstrations stay inside owned labs. Weaponized exploits are out of scope."
+packages:
+  - id: CSE-01
+    slug: 01-foundations
+    title: Computer science foundations
+    path: docs/01-foundations/index.md
+    objective: Explain and inspect computation, operating systems, networks, data, HTTP, and cryptography well enough to reason about later security failures.
+    prerequisites: []
+    units:
+      - id: CSE-01-U01
+        slug: 01-computer-architecture
+        title: Computer architecture
+        level: 1
+        path: docs/01-foundations/01-computer-architecture/
+        lab_id: CSE-01-U01-LAB
+        lab: Inspect integer endianness, pointer width, alignment, and page size on the local host.
+        lab_status: tested
+        lessons:
+          - id: CSE-01-U01-L01
+            slug: 01-representation
+            title: Data representation, endianness, and alignment
+            level: 1
+            effort_hours: 3
+            status: tested
+            path: docs/01-foundations/01-computer-architecture/01-representation.md
+            summary: Interpret bytes, integers, alignment, and struct layout on a real ABI.
+          - id: CSE-01-U01-L02
+            slug: 02-execution
+            title: Instruction execution and observable machine state
+            level: 1
+            effort_hours: 3
+            status: technically_reviewed
+            path: docs/01-foundations/01-computer-architecture/02-execution.md
+            summary: Relate registers, memory, and control flow to what a debugger and a process can observe.
+          - id: CSE-01-U01-L03
+            slug: 03-isa-comparison
+            title: x86-64 and AArch64 as inspection targets
+            level: 2
+            effort_hours: 3
+            status: technically_reviewed
+            path: docs/01-foundations/01-computer-architecture/03-isa-comparison.md
+            summary: Compare the two ISAs enough to read simple compiler output without treating either as universal.
+      - id: CSE-01-U02
+        slug: 02-virtual-memory
+        title: Virtual memory and OS internals
+        level: 2
+        path: docs/01-foundations/02-virtual-memory/
+        lab_id: CSE-01-U02-LAB
+        lab: Map one anonymous page and record stack, heap, and page-size observations.
+        lab_status: planned
+        lessons:
+          - id: CSE-01-U02-L01
+            slug: 01-address-spaces
+            title: Virtual address spaces and paging
+            level: 2
+            effort_hours: 4
+            status: planned
+            path: docs/01-foundations/02-virtual-memory/01-address-spaces.md
+            summary: Explain translation, page permissions, and why a pointer is not a physical address.
+          - id: CSE-01-U02-L02
+            slug: 02-processes
+            title: Processes, system calls, and isolation
+            level: 2
+            effort_hours: 4
+            status: planned
+            path: docs/01-foundations/02-virtual-memory/02-processes.md
+            summary: Trace a system call boundary and state what the kernel is trusted to enforce.
+      - id: CSE-01-U03
+        slug: 03-tcpip
+        title: TCP/IP and routing
+        level: 2
+        path: docs/01-foundations/03-tcpip/
+        lab_id: CSE-01-U03-LAB
+        lab: Inspect the local interface and routing table without sending traffic to third parties.
+        lab_status: planned
+        lessons:
+          - id: CSE-01-U03-L01
+            slug: 01-layering
+            title: Encapsulation, addressing, and local delivery
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/01-foundations/03-tcpip/01-layering.md
+            summary: Map an application payload onto Ethernet, IP, and transport headers.
+          - id: CSE-01-U03-L02
+            slug: 02-forwarding
+            title: Forwarding, ports, and connection state
+            level: 2
+            effort_hours: 4
+            status: planned
+            path: docs/01-foundations/03-tcpip/02-forwarding.md
+            summary: Explain routing, NAT boundaries, and TCP state using local read-only inspection.
+      - id: CSE-01-U04
+        slug: 04-administration
+        title: Linux and Windows administration
+        level: 2
+        path: docs/01-foundations/04-administration/
+        lab_id: CSE-01-U04-LAB
+        lab: Inventory local users, listeners, and file permissions on the authoring host, read-only.
+        lab_status: planned
+        lessons:
+          - id: CSE-01-U04-L01
+            slug: 01-unix-model
+            title: Unix users, files, and processes
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/01-foundations/04-administration/01-unix-model.md
+            summary: Use the Unix permission and process model to predict who can observe or change state.
+          - id: CSE-01-U04-L02
+            slug: 02-windows-model
+            title: Windows accounts, services, and sessions
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/01-foundations/04-administration/02-windows-model.md
+            summary: Describe the Windows security principals a later AD unit will assume.
+      - id: CSE-01-U05
+        slug: 05-databases
+        title: Databases and transactions
+        level: 2
+        path: docs/01-foundations/05-databases/
+        lab_id: CSE-01-U05-LAB
+        lab: Demonstrate a lost update with two connections to a local SQLite database.
+        lab_status: planned
+        lessons:
+          - id: CSE-01-U05-L01
+            slug: 01-relational
+            title: Relations, indexes, and query trust boundaries
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/01-foundations/05-databases/01-relational.md
+            summary: Separate query meaning from the string that happens to contain SQL.
+          - id: CSE-01-U05-L02
+            slug: 02-transactions
+            title: Transactions, isolation, and authorization
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/01-foundations/05-databases/02-transactions.md
+            summary: Predict lost updates and explain why application checks are not transaction isolation.
+      - id: CSE-01-U06
+        slug: 06-http
+        title: HTTP and browser architecture
+        level: 2
+        path: docs/01-foundations/06-http/
+        lab_id: CSE-01-U06-LAB
+        lab: Issue a loopback HTTP exchange against a local process and record headers.
+        lab_status: planned
+        lessons:
+          - id: CSE-01-U06-L01
+            slug: 01-http
+            title: HTTP messages, methods, and caching
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/01-foundations/06-http/01-http.md
+            summary: Read a request and response as separate caches, methods, and authorities.
+          - id: CSE-01-U06-L02
+            slug: 02-browser
+            title: Origins, browsers, and document boundaries
+            level: 2
+            effort_hours: 4
+            status: planned
+            path: docs/01-foundations/06-http/02-browser.md
+            summary: Define an origin and list the browser policies that later web units depend on.
+      - id: CSE-01-U07
+        slug: 07-cryptography
+        title: Cryptography and PKI
+        level: 2
+        path: docs/01-foundations/07-cryptography/
+        lab_id: CSE-01-U07-LAB
+        lab: Compute a SHA-256 over a fixture and reject a truncated digest comparison.
+        lab_status: planned
+        lessons:
+          - id: CSE-01-U07-L01
+            slug: 01-primitives
+            title: Hashes, MAC tags, and symmetric encryption
+            level: 2
+            effort_hours: 4
+            status: planned
+            path: docs/01-foundations/07-cryptography/01-primitives.md
+            summary: Choose a primitive for integrity versus confidentiality and name misuse that breaks the choice.
+          - id: CSE-01-U07-L02
+            slug: 02-pki
+            title: Public keys, certificates, and validation
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/01-foundations/07-cryptography/02-pki.md
+            summary: Walk certificate validation and distinguish transport authentication from application authorization.
+      - id: CSE-01-U08
+        slug: 08-capstone
+        title: Client/server trust-boundary capstone
+        level: 3
+        path: docs/01-foundations/08-capstone/
+        lab_id: CSE-01-U08-LAB
+        lab: Student-built local client/server. Reference notes stay out of the brief.
+        lab_status: planned
+        lessons:
+          - id: CSE-01-U08-L01
+            slug: 01-brief
+            title: "Capstone brief: small client/server and its trust boundaries"
+            level: 3
+            effort_hours: 8
+            status: planned
+            path: docs/01-foundations/08-capstone/01-brief.md
+            summary: Design, build, and document a local client/server without a walkthrough solution.
+  - id: CSE-02
+    slug: 02-programming
+    title: Security programming
+    path: docs/02-programming/index.md
+    objective: Write, build, and test C, C++, and automation that makes ownership, parsing, and failure behavior explicit.
+    prerequisites: [CSE-01]
+    units:
+      - id: CSE-02-U01
+        slug: 01-c-cpp
+        title: C and modern C++
+        level: 2
+        path: docs/02-programming/01-c-cpp/
+        lab_id: CSE-02-U01-LAB
+        lab: Build a C++20 library that reports parse errors without exceptions leaking across a C ABI.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U01-L01
+            slug: 01-object-model
+            title: Objects, lifetimes, and undefined behavior
+            level: 2
+            effort_hours: 4
+            status: planned
+            path: docs/02-programming/01-c-cpp/01-object-model.md
+            summary: Identify behavior the C++ standard leaves undefined and why optimizers depend on that.
+          - id: CSE-02-U01-L02
+            slug: 02-interfaces
+            title: Headers, ABIs, and error reporting
+            level: 2
+            effort_hours: 4
+            status: planned
+            path: docs/02-programming/01-c-cpp/02-interfaces.md
+            summary: Choose an error policy and keep it consistent across a library boundary.
+      - id: CSE-02-U02
+        slug: 02-raii
+        title: RAII and memory ownership
+        level: 2
+        path: docs/02-programming/02-raii/
+        lab_id: CSE-02-U02-LAB
+        lab: ASan build of a deliberately local lifetime bug and its corrected form.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U02-L01
+            slug: 01-ownership
+            title: Unique ownership and RAII
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/02-raii/01-ownership.md
+            summary: Express resources as destructors rather than scattered cleanup.
+          - id: CSE-02-U02-L02
+            slug: 02-views
+            title: Non-owning views and lifetime bugs
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/02-raii/02-views.md
+            summary: Find a use of a view that outlives its buffer and fix the ownership.
+      - id: CSE-02-U03
+        slug: 03-python
+        title: Python automation
+        level: 2
+        path: docs/02-programming/03-python/
+        lab_id: CSE-02-U03-LAB
+        lab: Parse a fixture of command output without invoking a shell.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U03-L01
+            slug: 01-structure
+            title: Modules, types, and failure handling
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/03-python/01-structure.md
+            summary: Structure a small security utility with typed boundaries and explicit errors.
+          - id: CSE-02-U03-L02
+            slug: 02-subprocess
+            title: Subprocess contracts and output parsing
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/03-python/02-subprocess.md
+            summary: Treat tool output as data, not as a shell string to execute.
+      - id: CSE-02-U04
+        slug: 04-shells
+        title: Bash and PowerShell
+        level: 2
+        path: docs/02-programming/04-shells/
+        lab_id: CSE-02-U04-LAB
+        lab: Test a Bash script against fixtures. PowerShell execution is blocked without Windows.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U04-L01
+            slug: 01-bash
+            title: Bash, quoting, and least privilege
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/04-shells/01-bash.md
+            summary: Write scripts whose word-splitting behavior is visible and tested.
+          - id: CSE-02-U04-L02
+            slug: 02-powershell
+            title: PowerShell objects and remoting boundaries
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/04-shells/02-powershell.md
+            summary: Explain why object pipelines differ from text pipelines. Hands-on status depends on a Windows host.
+      - id: CSE-02-U05
+        slug: 05-parsing
+        title: Sockets and protocol parsing
+        level: 3
+        path: docs/02-programming/05-parsing/
+        lab_id: CSE-02-U05-LAB
+        lab: C++ parser with unit tests for adversarial frame fixtures.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U05-L01
+            slug: 01-framing
+            title: Framing, lengths, and partial reads
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/02-programming/05-parsing/01-framing.md
+            summary: Parse a length-prefixed frame without trusting the declared length.
+          - id: CSE-02-U05-L02
+            slug: 02-state
+            title: Parser state machines
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/02-programming/05-parsing/02-state.md
+            summary: Reject truncated, overlapping, and oversize frames.
+      - id: CSE-02-U06
+        slug: 06-concurrency
+        title: Concurrency
+        level: 3
+        path: docs/02-programming/06-concurrency/
+        lab_id: CSE-02-U06-LAB
+        lab: TSan or a deterministic lock test, depending on toolchain support.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U06-L01
+            slug: 01-memory-model
+            title: Data races and the C++ memory model
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/02-programming/06-concurrency/01-memory-model.md
+            summary: Define a data race and show a synchronized alternative.
+          - id: CSE-02-U06-L02
+            slug: 02-shutdown
+            title: Cancellation, locks, and shutdown
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/06-concurrency/02-shutdown.md
+            summary: Stop a worker thread without sharing a flag unsafely.
+      - id: CSE-02-U07
+        slug: 07-cmake
+        title: CMake and testing
+        level: 2
+        path: docs/02-programming/07-cmake/
+        lab_id: CSE-02-U07-LAB
+        lab: Configure one lab with CMake when CMake is installed; otherwise record the host gap.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U07-L01
+            slug: 01-builds
+            title: CMake targets and reproducible flags
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/07-cmake/01-builds.md
+            summary: Build the same targets with warnings and a test driver.
+          - id: CSE-02-U07-L02
+            slug: 02-ctest
+            title: CTest layout and failure reporting
+            level: 2
+            effort_hours: 2
+            status: planned
+            path: docs/02-programming/07-cmake/02-ctest.md
+            summary: Make a failing test identifiable without reading a binary log by hand.
+      - id: CSE-02-U08
+        slug: 08-sanitizers
+        title: Sanitizers and profiling
+        level: 3
+        path: docs/02-programming/08-sanitizers/
+        lab_id: CSE-02-U08-LAB
+        lab: Run ASan on a local bounds defect and confirm the patched test is clean.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U08-L01
+            slug: 01-sanitizers
+            title: ASan, UBSan, and what they do not see
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/08-sanitizers/01-sanitizers.md
+            summary: Match a sanitizer diagnostic to a source defect and a regression test.
+          - id: CSE-02-U08-L02
+            slug: 02-profiling
+            title: CPU cost and allocation cost
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/02-programming/08-sanitizers/02-profiling.md
+            summary: Measure before changing a parser hot path.
+      - id: CSE-02-U09
+        slug: 09-capstone
+        title: Protocol parser capstone
+        level: 4
+        path: docs/02-programming/09-capstone/
+        lab_id: CSE-02-U09-LAB
+        lab: Student capstone. Fuzz execution recorded only if a fuzzer is installed.
+        lab_status: planned
+        lessons:
+          - id: CSE-02-U09-L01
+            slug: 01-brief
+            title: "Capstone brief: tested C++ parser and fuzz harness"
+            level: 4
+            effort_hours: 12
+            status: planned
+            path: docs/02-programming/09-capstone/01-brief.md
+            summary: Ship a framed parser, tests, and a fuzz target. The brief does not include a solution.
+  - id: CSE-03
+    slug: 03-network
+    title: Network security
+    path: docs/03-network/index.md
+    objective: Assess isolated networks by understanding protocols first, then using read-only or lab-scoped observation.
+    prerequisites: [CSE-01]
+    units:
+      - id: CSE-03-U01
+        slug: 01-ethernet-arp
+        title: Ethernet and ARP
+        level: 2
+        path: docs/03-network/01-ethernet-arp/
+        lab_id: CSE-03-U01-LAB
+        lab: Capture loopback or a single owned lab segment. No gratuitous ARP injection.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U01-L01
+            slug: 01-frames
+            title: Frames, MAC addresses, and switching
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/01-ethernet-arp/01-frames.md
+            summary: Explain what a switch learns and what it does not authenticate.
+          - id: CSE-03-U01-L02
+            slug: 02-arp
+            title: ARP trust and local segment failure modes
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/01-ethernet-arp/02-arp.md
+            summary: Describe ARP spoofing impact and defensive controls without running spoofing tools.
+      - id: CSE-03-U02
+        slug: 02-ip-routing
+        title: IPv4, IPv6, and routing
+        level: 2
+        path: docs/03-network/02-ip-routing/
+        lab_id: CSE-03-U02-LAB
+        lab: Read-only route and address inspection.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U02-L01
+            slug: 01-addressing
+            title: Addressing and subnet boundaries
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/02-ip-routing/01-addressing.md
+            summary: Compute network, host, and broadcast ranges and identify off-by-one prefix mistakes.
+          - id: CSE-03-U02-L02
+            slug: 02-forwarding
+            title: Forwarding tables and IPv6 differences
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/02-ip-routing/02-forwarding.md
+            summary: Read a routing table and state which packets never leave the host.
+      - id: CSE-03-U03
+        slug: 03-transport
+        title: TCP, UDP, and ICMP
+        level: 2
+        path: docs/03-network/03-transport/
+        lab_id: CSE-03-U03-LAB
+        lab: Connect to a local listener and record the TCP state transitions.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U03-L01
+            slug: 01-tcp
+            title: TCP state, retransmission, and resets
+            level: 2
+            effort_hours: 4
+            status: planned
+            path: docs/03-network/03-transport/01-tcp.md
+            summary: Relate handshake fields to connection ownership.
+          - id: CSE-03-U03-L02
+            slug: 02-udp-icmp
+            title: UDP, ICMP, and error signaling
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/03-transport/02-udp-icmp.md
+            summary: Interpret ICMP errors without treating them as a scanning recipe.
+      - id: CSE-03-U04
+        slug: 04-services
+        title: DNS, DHCP, TLS, and SSH
+        level: 3
+        path: docs/03-network/04-services/
+        lab_id: CSE-03-U04-LAB
+        lab: Inspect a local certificate and an SSH host key. Do not probe external hosts.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U04-L01
+            slug: 01-name-config
+            title: DNS and DHCP trust
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/04-services/01-name-config.md
+            summary: State who is trusted to answer a name and to assign an address.
+          - id: CSE-03-U04-L02
+            slug: 02-tls-ssh
+            title: TLS and SSH authentication
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/03-network/04-services/02-tls-ssh.md
+            summary: Separate host authentication, user authentication, and channel confidentiality.
+      - id: CSE-03-U05
+        slug: 05-discovery
+        title: Discovery and service enumeration
+        level: 3
+        path: docs/03-network/05-discovery/
+        lab_id: CSE-03-U05-LAB
+        lab: Enumerate services only on loopback or an owned lab allowlist.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U05-L01
+            slug: 01-scope
+            title: Scope, rate, and inventory purpose
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/05-discovery/01-scope.md
+            summary: Turn an authorization statement into an allowlist and a stop condition.
+          - id: CSE-03-U05-L02
+            slug: 02-interpretation
+            title: Interpreting service observations
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/05-discovery/02-interpretation.md
+            summary: Distinguish a banner, a guess, and a confirmed version.
+      - id: CSE-03-U06
+        slug: 06-packets
+        title: Packet analysis
+        level: 3
+        path: docs/03-network/06-packets/
+        lab_id: CSE-03-U06-LAB
+        lab: Analyze a capture produced by the lab, stored in the repo as a fixture if regeneration needs privileges.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U06-L01
+            slug: 01-captures
+            title: Capture points and filter discipline
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/06-packets/01-captures.md
+            summary: Choose a capture point that sees the traffic under test and no unrelated user traffic.
+          - id: CSE-03-U06-L02
+            slug: 02-reading
+            title: Reading a small capture
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/03-network/06-packets/02-reading.md
+            summary: Annotate one local HTTP or DNS exchange field by field.
+      - id: CSE-03-U07
+        slug: 07-wireless-vpn
+        title: Wireless and VPN security
+        level: 3
+        path: docs/03-network/07-wireless-vpn/
+        lab_id: CSE-03-U07-LAB
+        lab: Diagram-only unless an owned access point or tunnel is available.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U07-L01
+            slug: 01-wireless
+            title: Wireless association and threat boundaries
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/07-wireless-vpn/01-wireless.md
+            summary: Explain WPA authentication limits. No attacks against networks you do not own.
+          - id: CSE-03-U07-L02
+            slug: 02-vpn
+            title: VPN tunnels and what they do not hide
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/07-wireless-vpn/02-vpn.md
+            summary: Draw the identity and routing trust of a tunnel.
+      - id: CSE-03-U08
+        slug: 08-firewalls
+        title: Segmentation and firewalls
+        level: 3
+        path: docs/03-network/08-firewalls/
+        lab_id: CSE-03-U08-LAB
+        lab: Temporary local firewall change with mandatory rollback. Skip if the host firewall cannot be modified.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U08-L01
+            slug: 01-policy
+            title: Policy versus implementation
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/08-firewalls/01-policy.md
+            summary: Write a rule intent before writing a rule.
+          - id: CSE-03-U08-L02
+            slug: 02-verification
+            title: Verifying a host firewall change
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/08-firewalls/02-verification.md
+            summary: Confirm a local deny rule and remove it during cleanup.
+      - id: CSE-03-U09
+        slug: 09-ids
+        title: IDS and IPS
+        level: 3
+        path: docs/03-network/09-ids/
+        lab_id: CSE-03-U09-LAB
+        lab: Run a local rule engine if installed; otherwise specify the rule and mark execution blocked.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U09-L01
+            slug: 01-detection
+            title: Signatures, anomalies, and placement
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/03-network/09-ids/01-detection.md
+            summary: Explain false positives and where a sensor is blind.
+          - id: CSE-03-U09-L02
+            slug: 02-rule
+            title: A local detection rule for a lab signal
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/03-network/09-ids/02-rule.md
+            summary: Alert on a synthetic lab pattern and show a true negative.
+      - id: CSE-03-U10
+        slug: 10-fuzzing
+        title: Protocol fuzzing
+        level: 4
+        path: docs/03-network/10-fuzzing/
+        lab_id: CSE-03-U10-LAB
+        lab: Fuzz the CSE-02 parser when a fuzzer is available.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U10-L01
+            slug: 01-harness
+            title: Harnesses, corpora, and oracles
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/03-network/10-fuzzing/01-harness.md
+            summary: Fuzz a local parser, not a network peer.
+          - id: CSE-03-U10-L02
+            slug: 02-triage
+            title: Crash triage and deduplication
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/03-network/10-fuzzing/02-triage.md
+            summary: Reduce a crash to a fixture and a defect class.
+      - id: CSE-03-U11
+        slug: 11-capstone
+        title: Network assessment capstone
+        level: 4
+        path: docs/03-network/11-capstone/
+        lab_id: CSE-03-U11-LAB
+        lab: Requires an isolated lab network defined by the student.
+        lab_status: planned
+        lessons:
+          - id: CSE-03-U11-L01
+            slug: 01-brief
+            title: "Capstone brief: isolated network inventory"
+            level: 4
+            effort_hours: 10
+            status: planned
+            path: docs/03-network/11-capstone/01-brief.md
+            summary: Produce a service inventory of an isolated lab and a small inventory utility.
+  - id: CSE-04
+    slug: 04-linux
+    title: Linux security
+    path: docs/04-linux/index.md
+    objective: Assess and harden Linux systems from kernel boundaries, file permissions, and service configuration.
+    prerequisites: [CSE-01, CSE-02]
+    units:
+      - id: CSE-04-U01
+        slug: 01-kernel
+        title: Kernel and user space
+        level: 3
+        path: docs/04-linux/01-kernel/
+        lab_id: CSE-04-U01-LAB
+        lab: Strace or dtruss a local process. Record if the tracer is unavailable.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U01-L01
+            slug: 01-boundary
+            title: User and kernel mode
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/01-kernel/01-boundary.md
+            summary: Name the hardware and software pieces that enforce the boundary.
+          - id: CSE-04-U01-L02
+            slug: 02-interfaces
+            title: System calls and kernel interfaces
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/01-kernel/02-interfaces.md
+            summary: Find which interface a local program uses for a given effect.
+      - id: CSE-04-U02
+        slug: 02-elf
+        title: ELF and loaders
+        level: 3
+        path: docs/04-linux/02-elf/
+        lab_id: CSE-04-U02-LAB
+        lab: Compile a small binary and dump its program headers.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U02-L01
+            slug: 01-format
+            title: ELF segments and dynamic linking
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/04-linux/02-elf/01-format.md
+            summary: Read a header and predict what the loader will map.
+          - id: CSE-04-U02-L02
+            slug: 02-inspection
+            title: Inspecting a binary without executing unknown code
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/02-elf/02-inspection.md
+            summary: Use readelf or llvm-readobj on a binary you compiled.
+      - id: CSE-04-U03
+        slug: 03-filesystems
+        title: Filesystems and ACLs
+        level: 2
+        path: docs/04-linux/03-filesystems/
+        lab_id: CSE-04-U03-LAB
+        lab: Create a temporary directory with a restrictive mode and verify access.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U03-L01
+            slug: 01-permissions
+            title: Modes, ownership, and ACLs
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/03-filesystems/01-permissions.md
+            summary: Predict access from mode bits and ACL entries.
+          - id: CSE-04-U03-L02
+            slug: 02-mounts
+            title: Mount options and sensitive paths
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/03-filesystems/02-mounts.md
+            summary: Explain nosuid, nodev, and noexec as boundaries, not as complete controls.
+      - id: CSE-04-U04
+        slug: 04-privileges
+        title: UID, GID, and capabilities
+        level: 3
+        path: docs/04-linux/04-privileges/
+        lab_id: CSE-04-U04-LAB
+        lab: Lab binary that drops privileges. Do not setuid a shell.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U04-L01
+            slug: 01-ids
+            title: Real, effective, and saved IDs
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/04-privileges/01-ids.md
+            summary: Predict the result of a setuid-style credential change in a lab binary you own.
+          - id: CSE-04-U04-L02
+            slug: 02-capabilities
+            title: Linux capabilities
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/04-linux/04-privileges/02-capabilities.md
+            summary: Replace a hypothetical full-root requirement with a narrower capability and name the residual risk.
+      - id: CSE-04-U05
+        slug: 05-access
+        title: PAM and SSH
+        level: 3
+        path: docs/04-linux/05-access/
+        lab_id: CSE-04-U05-LAB
+        lab: Review fixtures. Do not weaken the host SSH daemon.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U05-L01
+            slug: 01-pam
+            title: PAM stacks
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/05-access/01-pam.md
+            summary: Read a stack and state which module can fail open.
+          - id: CSE-04-U05-L02
+            slug: 02-ssh
+            title: SSH server configuration review
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/05-access/02-ssh.md
+            summary: Review a configuration fixture for authentication and forwarding risks.
+      - id: CSE-04-U06
+        slug: 06-systemd
+        title: systemd and services
+        level: 3
+        path: docs/04-linux/06-systemd/
+        lab_id: CSE-04-U06-LAB
+        lab: User-level systemd unit when systemd is present. Blocked on macOS authoring hosts.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U06-L01
+            slug: 01-units
+            title: Units, dependencies, and user services
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/06-systemd/01-units.md
+            summary: Trace how a service starts and which user it runs as.
+          - id: CSE-04-U06-L02
+            slug: 02-hardening
+            title: Service sandbox directives
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/06-systemd/02-hardening.md
+            summary: Apply a restrictive unit setting in a user service and confirm the restriction.
+      - id: CSE-04-U07
+        slug: 07-containers
+        title: Namespaces and seccomp
+        level: 4
+        path: docs/04-linux/07-containers/
+        lab_id: CSE-04-U07-LAB
+        lab: Container or unshare lab when the kernel allows it.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U07-L01
+            slug: 01-namespaces
+            title: Namespaces and cgroups
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/04-linux/07-containers/01-namespaces.md
+            summary: State which namespace isolates a given resource.
+          - id: CSE-04-U07-L02
+            slug: 02-seccomp
+            title: Seccomp filters
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/04-linux/07-containers/02-seccomp.md
+            summary: Read a filter and identify a syscall it still allows.
+      - id: CSE-04-U08
+        slug: 08-config
+        title: Configuration assessment
+        level: 3
+        path: docs/04-linux/08-config/
+        lab_id: CSE-04-U08-LAB
+        lab: Assess a provided fixture configuration, not a production fleet.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U08-L01
+            slug: 01-method
+            title: Configuration assessment method
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/08-config/01-method.md
+            summary: Compare a desired baseline to observed state.
+          - id: CSE-04-U08-L02
+            slug: 02-evidence
+            title: Evidence and exceptions
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/08-config/02-evidence.md
+            summary: Record an exception without turning it into an unreviewed waiver.
+      - id: CSE-04-U09
+        slug: 09-memory
+        title: Memory safety research
+        level: 4
+        path: docs/04-linux/09-memory/
+        lab_id: CSE-04-U09-LAB
+        lab: Toy C program, ASan, and a fixed revision. No code-execution exploit.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U09-L01
+            slug: 01-defects
+            title: Spatial and temporal defects
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/04-linux/09-memory/01-defects.md
+            summary: Classify a local toy defect and its sanitizer evidence.
+          - id: CSE-04-U09-L02
+            slug: 02-patch
+            title: Patch and regression test
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/04-linux/09-memory/02-patch.md
+            summary: Show the defect test fail before the patch and pass after.
+      - id: CSE-04-U10
+        slug: 10-hardening
+        title: Audit and hardening
+        level: 3
+        path: docs/04-linux/10-hardening/
+        lab_id: CSE-04-U10-LAB
+        lab: Baseline checklist executed only where the host allows it.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U10-L01
+            slug: 01-auditd
+            title: Audit events worth collecting
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/04-linux/10-hardening/01-auditd.md
+            summary: Select events that support a stated detection goal.
+          - id: CSE-04-U10-L02
+            slug: 02-baseline
+            title: A local hardening baseline
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/04-linux/10-hardening/02-baseline.md
+            summary: Apply and roll back one reversible setting.
+      - id: CSE-04-U11
+        slug: 11-capstone
+        title: Linux assessment capstone
+        level: 4
+        path: docs/04-linux/11-capstone/
+        lab_id: CSE-04-U11-LAB
+        lab: Requires a Linux VM. Authoring macOS host is not a substitute.
+        lab_status: planned
+        lessons:
+          - id: CSE-04-U11-L01
+            slug: 01-brief
+            title: "Capstone brief: Linux VM audit and toy memory defect"
+            level: 4
+            effort_hours: 12
+            status: planned
+            path: docs/04-linux/11-capstone/01-brief.md
+            summary: Audit an isolated Linux VM and patch one toy memory defect.
+  - id: CSE-05
+    slug: 05-windows
+    title: Windows and Active Directory security
+    path: docs/05-windows/index.md
+    objective: Reason about Windows and Active Directory trust paths, and validate configuration fixes in a synthetic domain.
+    prerequisites: [CSE-01, CSE-02]
+    units:
+      - id: CSE-05-U01
+        slug: 01-nt
+        title: NT architecture
+        level: 3
+        path: docs/05-windows/01-nt/
+        lab_id: CSE-05-U01-LAB
+        lab: Conceptual plus any local Windows VM. Blocked on a Mac without a Windows guest.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U01-L01
+            slug: 01-components
+            title: Kernel, subsystems, and sessions
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/01-nt/01-components.md
+            summary: Place Win32, services, and sessions in the NT architecture.
+          - id: CSE-05-U01-L02
+            slug: 02-boundaries
+            title: Trust boundaries on a single Windows host
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/01-nt/02-boundaries.md
+            summary: List boundaries that a later token lesson will test.
+      - id: CSE-05-U02
+        slug: 02-tokens
+        title: Processes, handles, and tokens
+        level: 3
+        path: docs/05-windows/02-tokens/
+        lab_id: CSE-05-U02-LAB
+        lab: Requires Windows.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U02-L01
+            slug: 01-tokens
+            title: Primary tokens and impersonation
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/02-tokens/01-tokens.md
+            summary: Explain how a handle inherits access.
+          - id: CSE-05-U02-L02
+            slug: 02-integrity
+            title: Integrity levels and UI isolation
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/02-tokens/02-integrity.md
+            summary: Predict which process can write to which object.
+      - id: CSE-05-U03
+        slug: 03-access-control
+        title: SIDs, ACLs, and privileges
+        level: 3
+        path: docs/05-windows/03-access-control/
+        lab_id: CSE-05-U03-LAB
+        lab: ACL fixture review. No privilege-escalation procedure.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U03-L01
+            slug: 01-dacls
+            title: DACLs and inheritance
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/03-access-control/01-dacls.md
+            summary: Read an ACL and compute effective access.
+          - id: CSE-05-U03-L02
+            slug: 02-privileges
+            title: Privileges versus rights
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/03-access-control/02-privileges.md
+            summary: Separate SeDebugPrivilege-class risk as a concept from any procedure that uses it.
+      - id: CSE-05-U04
+        slug: 04-pe
+        title: PE format
+        level: 3
+        path: docs/05-windows/04-pe/
+        lab_id: CSE-05-U04-LAB
+        lab: Parse a PE you compiled, or a fixture header if no Windows compiler exists.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U04-L01
+            slug: 01-structure
+            title: PE headers and sections
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/04-pe/01-structure.md
+            summary: Identify entry point, imports, and section permissions.
+          - id: CSE-05-U04-L02
+            slug: 02-loading
+            title: What the loader resolves
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/04-pe/02-loading.md
+            summary: Connect imports to runtime behavior you can observe in a debugger you own.
+      - id: CSE-05-U05
+        slug: 05-authentication
+        title: NTLM and Kerberos
+        level: 3
+        path: docs/05-windows/05-authentication/
+        lab_id: CSE-05-U05-LAB
+        lab: Diagram and fixture. No credential material from real domains.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U05-L01
+            slug: 01-ntlm
+            title: NTLM properties and relay risk
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/05-authentication/01-ntlm.md
+            summary: Explain why NTLM is a relay-prone authenticator. No relay tooling.
+          - id: CSE-05-U05-L02
+            slug: 02-kerberos
+            title: Kerberos tickets and PAC trust
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/05-authentication/02-kerberos.md
+            summary: Trace a service ticket at the protocol-role level.
+      - id: CSE-05-U06
+        slug: 06-ad
+        title: Forests, trusts, and GPOs
+        level: 4
+        path: docs/05-windows/06-ad/
+        lab_id: CSE-05-U06-LAB
+        lab: Synthetic directory data. No production directory queries.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U06-L01
+            slug: 01-structure
+            title: Domains, forests, and trusts
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/06-ad/01-structure.md
+            summary: State what a trust direction allows.
+          - id: CSE-05-U06-L02
+            slug: 02-gpo
+            title: GPO application and failure modes
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/06-ad/02-gpo.md
+            summary: Predict effective policy given inheritance and enforcement.
+      - id: CSE-05-U07
+        slug: 07-protocols
+        title: SMB, RPC, and LDAP
+        level: 4
+        path: docs/05-windows/07-protocols/
+        lab_id: CSE-05-U07-LAB
+        lab: Isolated lab only.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U07-L01
+            slug: 01-roles
+            title: Protocol roles and sensitive operations
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/07-protocols/01-roles.md
+            summary: Identify which operations change directory state.
+          - id: CSE-05-U07-L02
+            slug: 02-exposure
+            title: Exposure review on an isolated lab
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/07-protocols/02-exposure.md
+            summary: List listeners that should not face an untrusted segment.
+      - id: CSE-05-U08
+        slug: 08-powershell
+        title: PowerShell
+        level: 3
+        path: docs/05-windows/08-powershell/
+        lab_id: CSE-05-U08-LAB
+        lab: Requires Windows PowerShell.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U08-L01
+            slug: 01-language
+            title: Language, execution policy, and logging
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/08-powershell/01-language.md
+            summary: Explain logging limits of script block logging.
+          - id: CSE-05-U08-L02
+            slug: 02-constrained
+            title: Constrained language and JEA
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/08-powershell/02-constrained.md
+            summary: Define a role that can restart one service and nothing else.
+      - id: CSE-05-U09
+        slug: 09-trust-paths
+        title: Configuration and trust-path assessment
+        level: 4
+        path: docs/05-windows/09-trust-paths/
+        lab_id: CSE-05-U09-LAB
+        lab: Offline graph of synthetic ACLs.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U09-L01
+            slug: 01-graph
+            title: Building a permission graph
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/09-trust-paths/01-graph.md
+            summary: Model control relationships from exported synthetic data.
+          - id: CSE-05-U09-L02
+            slug: 02-validation
+            title: Validating a fix
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/09-trust-paths/02-validation.md
+            summary: Show a path disappear after a configuration change.
+      - id: CSE-05-U10
+        slug: 10-telemetry
+        title: ETW, Sysmon, and hardening
+        level: 3
+        path: docs/05-windows/10-telemetry/
+        lab_id: CSE-05-U10-LAB
+        lab: Requires Windows telemetry. Otherwise the lesson stays at fixture level.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U10-L01
+            slug: 01-etw
+            title: ETW providers and Sysmon
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/05-windows/10-telemetry/01-etw.md
+            summary: Choose events that evidence a stated behavior.
+          - id: CSE-05-U10-L02
+            slug: 02-hardening
+            title: Local hardening priorities
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/05-windows/10-telemetry/02-hardening.md
+            summary: Prioritize controls by the trust boundary they close.
+      - id: CSE-05-U11
+        slug: 11-capstone
+        title: Active Directory capstone
+        level: 4
+        path: docs/05-windows/11-capstone/
+        lab_id: CSE-05-U11-LAB
+        lab: Requires a synthetic AD lab.
+        lab_status: planned
+        lessons:
+          - id: CSE-05-U11-L01
+            slug: 01-brief
+            title: "Capstone brief: synthetic domain permission map"
+            level: 4
+            effort_hours: 12
+            status: planned
+            path: docs/05-windows/11-capstone/01-brief.md
+            summary: Map permissions in a synthetic domain and validate a fix.
+  - id: CSE-06
+    slug: 06-macos
+    title: macOS security
+    path: docs/06-macos/index.md
+    objective: Audit macOS applications and platform controls on Apple silicon, using this host where the control is locally observable.
+    prerequisites: [CSE-01, CSE-02]
+    units:
+      - id: CSE-06-U01
+        slug: 01-xnu
+        title: XNU, Mach, and BSD
+        level: 3
+        path: docs/06-macos/01-xnu/
+        lab_id: CSE-06-U01-LAB
+        lab: Read-only inspection on the authoring Mac.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U01-L01
+            slug: 01-architecture
+            title: Mach, BSD, and the unified kernel
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/06-macos/01-xnu/01-architecture.md
+            summary: Place tasks, ports, and BSD processes in XNU.
+          - id: CSE-06-U01-L02
+            slug: 02-boundaries
+            title: User-kernel boundaries on macOS
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/01-xnu/02-boundaries.md
+            summary: Identify which local tools report each boundary.
+      - id: CSE-06-U02
+        slug: 02-arm64
+        title: ARM64
+        level: 3
+        path: docs/06-macos/02-arm64/
+        lab_id: CSE-06-U02-LAB
+        lab: Disassemble a function from the architecture lab binary.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U02-L01
+            slug: 01-isa
+            title: AArch64 state and Apple differences
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/06-macos/02-arm64/01-isa.md
+            summary: Read a short Apple ARM64 function and name the ABI registers.
+          - id: CSE-06-U02-L02
+            slug: 02-paging
+            title: Apple silicon page size and implications
+            level: 2
+            effort_hours: 2
+            status: planned
+            path: docs/06-macos/02-arm64/02-paging.md
+            summary: Explain what a 16 KiB page changes for alignment-sensitive code.
+      - id: CSE-06-U03
+        slug: 03-macho
+        title: Mach-O
+        level: 3
+        path: docs/06-macos/03-macho/
+        lab_id: CSE-06-U03-LAB
+        lab: Inspect the architecture lab binary.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U03-L01
+            slug: 01-format
+            title: Mach-O layout
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/03-macho/01-format.md
+            summary: Identify slices, load commands, and linked libraries.
+          - id: CSE-06-U03-L02
+            slug: 02-tools
+            title: otool and llvm-objdump
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/03-macho/02-tools.md
+            summary: Dump load commands for a binary you compiled.
+      - id: CSE-06-U04
+        slug: 04-signing
+        title: Code signing and notarization
+        level: 3
+        path: docs/06-macos/04-signing/
+        lab_id: CSE-06-U04-LAB
+        lab: codesign -dv on a binary you built, if Gatekeeper metadata exists.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U04-L01
+            slug: 01-signatures
+            title: Signatures, Team IDs, and hardened runtime
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/06-macos/04-signing/01-signatures.md
+            summary: Read codesign output and state what it does not prove.
+          - id: CSE-06-U04-L02
+            slug: 02-notarization
+            title: Notarization and stapling
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/04-signing/02-notarization.md
+            summary: Describe the online and offline checks.
+      - id: CSE-06-U05
+        slug: 05-platform
+        title: SIP and Gatekeeper
+        level: 3
+        path: docs/06-macos/05-platform/
+        lab_id: CSE-06-U05-LAB
+        lab: Observe SIP status. Do not disable SIP.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U05-L01
+            slug: 01-sip
+            title: SIP protected locations
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/05-platform/01-sip.md
+            summary: Explain a denied write under SIP without disabling SIP.
+          - id: CSE-06-U05-L02
+            slug: 02-gatekeeper
+            title: Gatekeeper assessment policy
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/05-platform/02-gatekeeper.md
+            summary: Describe quarantine and why it is not an application sandbox.
+      - id: CSE-06-U06
+        slug: 06-tcc
+        title: TCC and entitlements
+        level: 3
+        path: docs/06-macos/06-tcc/
+        lab_id: CSE-06-U06-LAB
+        lab: Inspect a self-authored app. Do not bypass TCC.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U06-L01
+            slug: 01-tcc
+            title: TCC protected resources
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/06-tcc/01-tcc.md
+            summary: Map a sensitive resource to the prompt and the persistence of the grant.
+          - id: CSE-06-U06-L02
+            slug: 02-entitlements
+            title: Entitlements on a self-signed app
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/06-macos/06-tcc/02-entitlements.md
+            summary: Read an entitlement plist and name the capability it grants.
+      - id: CSE-06-U07
+        slug: 07-keychain
+        title: Keychain security model
+        level: 3
+        path: docs/06-macos/07-keychain/
+        lab_id: CSE-06-U07-LAB
+        lab: Synthetic keychain item in a temporary keychain.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U07-L01
+            slug: 01-items
+            title: Keychain items and ACLs
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/07-keychain/01-items.md
+            summary: Explain when an app can read a secret it did not create.
+          - id: CSE-06-U07-L02
+            slug: 02-design
+            title: Designing a lab secret
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/07-keychain/02-design.md
+            summary: Store a synthetic secret and document its ACL. Never use a real credential.
+      - id: CSE-06-U08
+        slug: 08-sandbox
+        title: Sandbox architecture
+        level: 3
+        path: docs/06-macos/08-sandbox/
+        lab_id: CSE-06-U08-LAB
+        lab: Compile and run a tiny sandboxed helper if the SDK supports it.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U08-L01
+            slug: 01-model
+            title: Seatbelt profiles
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/06-macos/08-sandbox/01-model.md
+            summary: Read a profile and list denied operations.
+          - id: CSE-06-U08-L02
+            slug: 02-limits
+            title: Sandbox escape classes, conceptually
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/08-sandbox/02-limits.md
+            summary: Classify escape impact. No exploit procedure.
+      - id: CSE-06-U09
+        slug: 09-lldb
+        title: LLDB analysis
+        level: 3
+        path: docs/06-macos/09-lldb/
+        lab_id: CSE-06-U09-LAB
+        lab: LLDB session against the lab binary.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U09-L01
+            slug: 01-basics
+            title: LLDB on a binary you own
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/09-lldb/01-basics.md
+            summary: Break on main, print a register, and continue.
+          - id: CSE-06-U09-L02
+            slug: 02-crash
+            title: Reading a local crash
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/06-macos/09-lldb/02-crash.md
+            summary: Map a crash address to a source line you compiled with debug info.
+      - id: CSE-06-U10
+        slug: 10-logging
+        title: Logging and hardening
+        level: 3
+        path: docs/06-macos/10-logging/
+        lab_id: CSE-06-U10-LAB
+        lab: log show for a lab process, scoped and short.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U10-L01
+            slug: 01-unified
+            title: Unified logging
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/10-logging/01-unified.md
+            summary: Query a log predicate for a lab process.
+          - id: CSE-06-U10-L02
+            slug: 02-hardening
+            title: A practical hardening set for a developer Mac
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/06-macos/10-logging/02-hardening.md
+            summary: Recommend controls that do not require disabling platform protections.
+      - id: CSE-06-U11
+        slug: 11-capstone
+        title: macOS application capstone
+        level: 4
+        path: docs/06-macos/11-capstone/
+        lab_id: CSE-06-U11-LAB
+        lab: Student-authored app.
+        lab_status: planned
+        lessons:
+          - id: CSE-06-U11-L01
+            slug: 01-brief
+            title: "Capstone brief: audit a self-authored macOS application"
+            level: 4
+            effort_hours: 10
+            status: planned
+            path: docs/06-macos/11-capstone/01-brief.md
+            summary: Document entitlements, sandbox, and signing of an app you wrote.
+  - id: CSE-07
+    slug: 07-web
+    title: Web application security
+    path: docs/07-web/index.md
+    objective: Assess a local deliberately vulnerable web application by mechanism, evidence, and remediation.
+    prerequisites: [CSE-01]
+    units:
+      - id: CSE-07-U01
+        slug: 01-http-internals
+        title: HTTP and browser internals
+        level: 2
+        path: docs/07-web/01-http-internals/
+        lab_id: CSE-07-U01-LAB
+        lab: Local HTTP fixture.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U01-L01
+            slug: 01-messages
+            title: Messages beyond the foundations lesson
+            level: 2
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/01-http-internals/01-messages.md
+            summary: Cover transfer encodings, cookies on the wire, and connection reuse.
+          - id: CSE-07-U01-L02
+            slug: 02-client
+            title: Client-side execution context
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/01-http-internals/02-client.md
+            summary: Separate the document, the origin, and the network stack.
+      - id: CSE-07-U02
+        slug: 02-sessions
+        title: Cookies and sessions
+        level: 3
+        path: docs/07-web/02-sessions/
+        lab_id: CSE-07-U02-LAB
+        lab: Local app only. Synthetic users.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U02-L01
+            slug: 01-cookies
+            title: Cookie attributes
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/02-sessions/01-cookies.md
+            summary: Predict Send behavior from Secure, HttpOnly, SameSite, and Path.
+          - id: CSE-07-U02-L02
+            slug: 02-session-storage
+            title: Server-side session storage
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/02-sessions/02-session-storage.md
+            summary: Fix a session identifier that is predictable in a local app.
+      - id: CSE-07-U03
+        slug: 03-authentication
+        title: Authentication
+        level: 3
+        path: docs/07-web/03-authentication/
+        lab_id: CSE-07-U03-LAB
+        lab: Local accounts with synthetic passwords.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U03-L01
+            slug: 01-flows
+            title: Password, MFA, and recovery flows
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/07-web/03-authentication/01-flows.md
+            summary: Threat-model recovery as part of authentication.
+          - id: CSE-07-U03-L02
+            slug: 02-failures
+            title: Failure handling and account state
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/03-authentication/02-failures.md
+            summary: Remove a local user-enumeration oracle or document why it remains.
+      - id: CSE-07-U04
+        slug: 04-access-control
+        title: Access control
+        level: 3
+        path: docs/07-web/04-access-control/
+        lab_id: CSE-07-U04-LAB
+        lab: Two synthetic tenants.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U04-L01
+            slug: 01-models
+            title: DAC, roles, and object-level checks
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/04-access-control/01-models.md
+            summary: Write an authorization decision as a function of subject, action, and object.
+          - id: CSE-07-U04-L02
+            slug: 02-testing
+            title: Testing access control
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/07-web/04-access-control/02-testing.md
+            summary: Show one missing object check and the regression test that locks it.
+      - id: CSE-07-U05
+        slug: 05-injection
+        title: Injection
+        level: 3
+        path: docs/07-web/05-injection/
+        lab_id: CSE-07-U05-LAB
+        lab: Local query API. Payloads stay inside the test suite as data fixtures, not as an attack guide against other systems.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U05-L01
+            slug: 01-mechanism
+            title: Injection as a parser confusion
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/07-web/05-injection/01-mechanism.md
+            summary: Explain SQL and command injection as leaving one grammar and entering another.
+          - id: CSE-07-U05-L02
+            slug: 02-remediation
+            title: Parameterized interfaces and tests
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/07-web/05-injection/02-remediation.md
+            summary: Replace string concatenation with a parameter API and prove the defect is gone.
+      - id: CSE-07-U06
+        slug: 06-xss-csrf
+        title: XSS and CSRF
+        level: 3
+        path: docs/07-web/06-xss-csrf/
+        lab_id: CSE-07-U06-LAB
+        lab: Loopback pages only.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U06-L01
+            slug: 01-xss
+            title: HTML parsing and output encoding
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/07-web/06-xss-csrf/01-xss.md
+            summary: Encode for the correct context and test a reflected local page.
+          - id: CSE-07-U06-L02
+            slug: 02-csrf
+            title: Cross-site request confusion
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/06-xss-csrf/02-csrf.md
+            summary: Add a token or SameSite control and show the forged local request fail.
+      - id: CSE-07-U07
+        slug: 07-ssrf
+        title: SSRF and parser boundaries
+        level: 4
+        path: docs/07-web/07-ssrf/
+        lab_id: CSE-07-U07-LAB
+        lab: Local fetcher with a blocked metadata address.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U07-L01
+            slug: 01-fetch
+            title: Server-side fetch trust
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/07-web/07-ssrf/01-fetch.md
+            summary: Define an allowlist and a DNS rebinding limitation.
+          - id: CSE-07-U07-L02
+            slug: 02-parsers
+            title: Content-type and parser differentials
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/07-ssrf/02-parsers.md
+            summary: Show two parsers disagreeing on a local fixture.
+      - id: CSE-07-U08
+        slug: 08-files
+        title: File handling
+        level: 3
+        path: docs/07-web/08-files/
+        lab_id: CSE-07-U08-LAB
+        lab: Temporary directory jail.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U08-L01
+            slug: 01-paths
+            title: Path traversal
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/08-files/01-paths.md
+            summary: Canonicalize and confine a path to a root.
+          - id: CSE-07-U08-L02
+            slug: 02-uploads
+            title: Upload storage
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/08-files/02-uploads.md
+            summary: Store a synthetic upload outside the web root and restrict types.
+      - id: CSE-07-U09
+        slug: 09-deserialization
+        title: Deserialization
+        level: 4
+        path: docs/07-web/09-deserialization/
+        lab_id: CSE-07-U09-LAB
+        lab: Schema-validated JSON or protobuf fixture.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U09-L01
+            slug: 01-mechanism
+            title: Object graphs and gadget risk
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/07-web/09-deserialization/01-mechanism.md
+            summary: Explain why deserializing untrusted object graphs is unsafe. No gadget chains.
+          - id: CSE-07-U09-L02
+            slug: 02-safe-formats
+            title: Safe data formats
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/09-deserialization/02-safe-formats.md
+            summary: Replace a local unsafe parser with an explicit schema.
+      - id: CSE-07-U10
+        slug: 10-cache
+        title: Cache and proxy security
+        level: 3
+        path: docs/07-web/10-cache/
+        lab_id: CSE-07-U10-LAB
+        lab: Local proxy fixture.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U10-L01
+            slug: 01-cache-keys
+            title: Cache keys and sensitive responses
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/10-cache/01-cache-keys.md
+            summary: Show a response that must be uncacheable.
+          - id: CSE-07-U10-L02
+            slug: 02-proxy
+            title: Reverse proxy header trust
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/10-cache/02-proxy.md
+            summary: Stop trusting a forwarded header from an untrusted hop.
+      - id: CSE-07-U11
+        slug: 11-races
+        title: Race conditions
+        level: 4
+        path: docs/07-web/11-races/
+        lab_id: CSE-07-U11-LAB
+        lab: Local application. No production target.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U11-L01
+            slug: 01-toctou
+            title: Time-of-check to time-of-use
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/07-web/11-races/01-toctou.md
+            summary: Reproduce a local logic race with two clients.
+          - id: CSE-07-U11-L02
+            slug: 02-fix
+            title: Atomic check and retest
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/11-races/02-fix.md
+            summary: Close the race with a transactional update.
+      - id: CSE-07-U12
+        slug: 12-source-review
+        title: Source review
+        level: 3
+        path: docs/07-web/12-source-review/
+        lab_id: CSE-07-U12-LAB
+        lab: Review the local web lab sources.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U12-L01
+            slug: 01-method
+            title: Review method
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/12-source-review/01-method.md
+            summary: Review along trust boundaries rather than file order alone.
+          - id: CSE-07-U12-L02
+            slug: 02-notes
+            title: Writing review notes
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/07-web/12-source-review/02-notes.md
+            summary: Produce a finding a maintainer can reproduce.
+      - id: CSE-07-U13
+        slug: 13-capstone
+        title: Web assessment capstone
+        level: 4
+        path: docs/07-web/13-capstone/
+        lab_id: CSE-07-U13-LAB
+        lab: App shipped in labs/07-web when that package is generated.
+        lab_status: planned
+        lessons:
+          - id: CSE-07-U13-L01
+            slug: 01-brief
+            title: "Capstone brief: local vulnerable application"
+            level: 4
+            effort_hours: 12
+            status: planned
+            path: docs/07-web/13-capstone/01-brief.md
+            summary: Assess a local vulnerable app and submit a report. No external targets.
+  - id: CSE-08
+    slug: 08-backend
+    title: API and complex backend security
+    path: docs/08-backend/index.md
+    objective: Test authorization and transaction invariants in a synthetic multi-tenant service.
+    prerequisites: [CSE-01, CSE-07]
+    units:
+      - id: CSE-08-U01
+        slug: 01-styles
+        title: REST, GraphQL, gRPC, and WebSockets
+        level: 3
+        path: docs/08-backend/01-styles/
+        lab_id: CSE-08-U01-LAB
+        lab: Local service.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U01-L01
+            slug: 01-styles
+            title: Interface styles and their attack surface
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/08-backend/01-styles/01-styles.md
+            summary: Compare where authorization is easiest to omit in each style.
+          - id: CSE-08-U01-L02
+            slug: 02-contracts
+            title: Schemas and compatibility
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/01-styles/02-contracts.md
+            summary: Reject an unknown field that changes a privileged default.
+      - id: CSE-08-U02
+        slug: 02-authn
+        title: JWT, OAuth, and OIDC
+        level: 3
+        path: docs/08-backend/02-authn/
+        lab_id: CSE-08-U02-LAB
+        lab: Local identity fixture.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U02-L01
+            slug: 01-tokens
+            title: Token structure and validation
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/08-backend/02-authn/01-tokens.md
+            summary: Validate issuer, audience, expiry, and signature. Document alg confusion as a class, not a forge procedure.
+          - id: CSE-08-U02-L02
+            slug: 02-oauth
+            title: OAuth and OIDC roles
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/08-backend/02-authn/02-oauth.md
+            summary: Trace an authorization code on loopback with a synthetic client.
+      - id: CSE-08-U03
+        slug: 03-service-identity
+        title: Service identity
+        level: 3
+        path: docs/08-backend/03-service-identity/
+        lab_id: CSE-08-U03-LAB
+        lab: Local certificates.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U03-L01
+            slug: 01-workload
+            title: Workload identity
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/03-service-identity/01-workload.md
+            summary: Authenticate a service without embedding a long-lived shared password in source.
+          - id: CSE-08-U03-L02
+            slug: 02-mtls
+            title: Mutual TLS limits
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/03-service-identity/02-mtls.md
+            summary: State what a client certificate does not authorize.
+      - id: CSE-08-U04
+        slug: 04-tenancy
+        title: Multi-tenant isolation
+        level: 4
+        path: docs/08-backend/04-tenancy/
+        lab_id: CSE-08-U04-LAB
+        lab: Synthetic tenants.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U04-L01
+            slug: 01-models
+            title: Pooled and siloed tenancy
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/08-backend/04-tenancy/01-models.md
+            summary: Choose a model and name the boundary that enforces it.
+          - id: CSE-08-U04-L02
+            slug: 02-tests
+            title: Cross-tenant tests
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/08-backend/04-tenancy/02-tests.md
+            summary: "Fail a request that uses another tenant's object identifier."
+      - id: CSE-08-U05
+        slug: 05-transactions
+        title: Database transactions
+        level: 3
+        path: docs/08-backend/05-transactions/
+        lab_id: CSE-08-U05-LAB
+        lab: SQLite or Postgres if available.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U05-L01
+            slug: 01-isolation
+            title: Isolation levels
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/08-backend/05-transactions/01-isolation.md
+            summary: Produce an anomaly allowed by the chosen isolation level.
+          - id: CSE-08-U05-L02
+            slug: 02-authz
+            title: Authorization inside a transaction
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/05-transactions/02-authz.md
+            summary: Hold the lock that makes an authorization check stable.
+      - id: CSE-08-U06
+        slug: 06-payments
+        title: Payment state machines
+        level: 4
+        path: docs/08-backend/06-payments/
+        lab_id: CSE-08-U06-LAB
+        lab: Synthetic currency only.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U06-L01
+            slug: 01-states
+            title: States, refunds, and ledger entries
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/08-backend/06-payments/01-states.md
+            summary: Model a payment so a client cannot skip a state.
+          - id: CSE-08-U06-L02
+            slug: 02-tests
+            title: Invariant tests
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/06-payments/02-tests.md
+            summary: Assert money conservation on synthetic amounts.
+      - id: CSE-08-U07
+        slug: 07-idempotency
+        title: Idempotency
+        level: 3
+        path: docs/08-backend/07-idempotency/
+        lab_id: CSE-08-U07-LAB
+        lab: Local API.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U07-L01
+            slug: 01-keys
+            title: Idempotency keys
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/07-idempotency/01-keys.md
+            summary: Replay a request and observe one side effect.
+          - id: CSE-08-U07-L02
+            slug: 02-scope
+            title: Key scope and tenant binding
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/07-idempotency/02-scope.md
+            summary: "Prevent one tenant from replaying another's key."
+      - id: CSE-08-U08
+        slug: 08-webhooks
+        title: Webhooks
+        level: 3
+        path: docs/08-backend/08-webhooks/
+        lab_id: CSE-08-U08-LAB
+        lab: Local sender and receiver.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U08-L01
+            slug: 01-signatures
+            title: Signature verification
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/08-webhooks/01-signatures.md
+            summary: Reject a missing or stale signature.
+          - id: CSE-08-U08-L02
+            slug: 02-replay
+            title: Replay and ordering
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/08-webhooks/02-replay.md
+            summary: Store a nonce or timestamp window.
+      - id: CSE-08-U09
+        slug: 09-queues
+        title: Queues and caches
+        level: 3
+        path: docs/08-backend/09-queues/
+        lab_id: CSE-08-U09-LAB
+        lab: In-process queue.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U09-L01
+            slug: 01-queues
+            title: Queue trust
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/09-queues/01-queues.md
+            summary: Authenticate a job producer.
+          - id: CSE-08-U09-L02
+            slug: 02-cache
+            title: Cache poisoning and tenancy
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/09-queues/02-cache.md
+            summary: Include the tenant in the cache key.
+      - id: CSE-08-U10
+        slug: 10-logic
+        title: Business logic
+        level: 4
+        path: docs/08-backend/10-logic/
+        lab_id: CSE-08-U10-LAB
+        lab: Local workflow.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U10-L01
+            slug: 01-invariants
+            title: Invariants that are not input validation
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/08-backend/10-logic/01-invariants.md
+            summary: Write an invariant a unit test can own.
+          - id: CSE-08-U10-L02
+            slug: 02-limits
+            title: Limits, quotas, and abuse cases
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/10-logic/02-limits.md
+            summary: Enforce a quota server-side.
+      - id: CSE-08-U11
+        slug: 11-tracing
+        title: Distributed tracing
+        level: 3
+        path: docs/08-backend/11-tracing/
+        lab_id: CSE-08-U11-LAB
+        lab: Local trace exporter.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U11-L01
+            slug: 01-traces
+            title: Traces and baggage
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/11-tracing/01-traces.md
+            summary: Avoid putting secrets in span attributes.
+          - id: CSE-08-U11-L02
+            slug: 02-investigation
+            title: Using a trace in an assessment
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/08-backend/11-tracing/02-investigation.md
+            summary: Point a finding at a span that shows the missing check.
+      - id: CSE-08-U12
+        slug: 12-capstone
+        title: Multi-tenant service capstone
+        level: 4
+        path: docs/08-backend/12-capstone/
+        lab_id: CSE-08-U12-LAB
+        lab: Student service. A later generation pass may add a starter tree, not a solved audit.
+        lab_status: planned
+        lessons:
+          - id: CSE-08-U12-L01
+            slug: 01-brief
+            title: "Capstone brief: synthetic SaaS invariants"
+            level: 4
+            effort_hours: 16
+            status: planned
+            path: docs/08-backend/12-capstone/01-brief.md
+            summary: Build a synthetic multi-tenant service and test authorization and transactions.
+  - id: CSE-09
+    slug: 09-reverse-engineering
+    title: Reverse engineering
+    path: docs/09-reverse-engineering/index.md
+    objective: Recover the behavior of binaries you compiled, using static and dynamic evidence.
+    prerequisites: [CSE-01, CSE-02]
+    units:
+      - id: CSE-09-U01
+        slug: 01-assembly
+        title: x86-64 and ARM64 assembly
+        level: 3
+        path: docs/09-reverse-engineering/01-assembly/
+        lab_id: CSE-09-U01-LAB
+        lab: Disassemble local objects. Cross compilation is blocked if the toolchain is absent.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U01-L01
+            slug: 01-arm64
+            title: AArch64 instructions used by compilers
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/09-reverse-engineering/01-assembly/01-arm64.md
+            summary: Read prologue, calls, and branches produced by clang.
+          - id: CSE-09-U01-L02
+            slug: 02-x86-64
+            title: x86-64 instructions used by compilers
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/09-reverse-engineering/01-assembly/02-x86-64.md
+            summary: Read the same function compiled for SysV x86-64 when a cross toolchain exists.
+      - id: CSE-09-U02
+        slug: 02-abi
+        title: ABI and calling conventions
+        level: 3
+        path: docs/09-reverse-engineering/02-abi/
+        lab_id: CSE-09-U02-LAB
+        lab: LLDB or objdump on a local binary.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U02-L01
+            slug: 01-aapcs
+            title: AAPCS64 arguments and returns
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/02-abi/01-aapcs.md
+            summary: Predict which register holds the first integer argument.
+          - id: CSE-09-U02-L02
+            slug: 02-stack
+            title: Stack frames and callee-saved registers
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/02-abi/02-stack.md
+            summary: Identify spilled locals in a debug build.
+      - id: CSE-09-U03
+        slug: 03-formats
+        title: ELF, PE, and Mach-O
+        level: 3
+        path: docs/09-reverse-engineering/03-formats/
+        lab_id: CSE-09-U03-LAB
+        lab: Local Mach-O. ELF if a Linux toolchain is installed.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U03-L01
+            slug: 01-comparison
+            title: Comparing object formats
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/03-formats/01-comparison.md
+            summary: Map segments, sections, and entry points across formats.
+          - id: CSE-09-U03-L02
+            slug: 02-macho-lab
+            title: Mach-O on the authoring host
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/03-formats/02-macho-lab.md
+            summary: Use the host format in depth and treat ELF and PE as specified comparisons.
+      - id: CSE-09-U04
+        slug: 04-static
+        title: Static analysis
+        level: 3
+        path: docs/09-reverse-engineering/04-static/
+        lab_id: CSE-09-U04-LAB
+        lab: Strip a local binary and recover one function.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U04-L01
+            slug: 01-method
+            title: Static recovery method
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/09-reverse-engineering/04-static/01-method.md
+            summary: Name functions from evidence rather than from symbol guesses alone.
+          - id: CSE-09-U04-L02
+            slug: 02-limits
+            title: Limits of static analysis
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/04-static/02-limits.md
+            summary: List behaviors that depend on runtime input.
+      - id: CSE-09-U05
+        slug: 05-dynamic
+        title: Dynamic analysis
+        level: 3
+        path: docs/09-reverse-engineering/05-dynamic/
+        lab_id: CSE-09-U05-LAB
+        lab: Local binary only.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U05-L01
+            slug: 01-observation
+            title: Observing a process you own
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/05-dynamic/01-observation.md
+            summary: Trace library calls of a local program.
+          - id: CSE-09-U05-L02
+            slug: 02-instrumentation
+            title: Lightweight instrumentation
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/09-reverse-engineering/05-dynamic/02-instrumentation.md
+            summary: Log a chosen function with a debugger breakpoint.
+      - id: CSE-09-U06
+        slug: 06-debuggers
+        title: GDB, LLDB, and WinDbg
+        level: 3
+        path: docs/09-reverse-engineering/06-debuggers/
+        lab_id: CSE-09-U06-LAB
+        lab: LLDB required. GDB and WinDbg marked blocked if absent.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U06-L01
+            slug: 01-lldb
+            title: LLDB workflow
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/06-debuggers/01-lldb.md
+            summary: Use breakpoints, register reads, and backtraces.
+          - id: CSE-09-U06-L02
+            slug: 02-others
+            title: GDB and WinDbg when to switch
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/09-reverse-engineering/06-debuggers/02-others.md
+            summary: State which debugger matches which target. Do not invent session transcripts.
+      - id: CSE-09-U07
+        slug: 07-ghidra
+        title: Ghidra
+        level: 3
+        path: docs/09-reverse-engineering/07-ghidra/
+        lab_id: CSE-09-U07-LAB
+        lab: Blocked until Ghidra is installed. Lesson text must not claim a session occurred.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U07-L01
+            slug: 01-project
+            title: Loading a binary you compiled
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/07-ghidra/01-project.md
+            summary: Import a Mach-O or ELF and name the entry.
+          - id: CSE-09-U07-L02
+            slug: 02-decompiler
+            title: Reading decompiler output critically
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/09-reverse-engineering/07-ghidra/02-decompiler.md
+            summary: Correct one decompiler mistake using the disassembly.
+      - id: CSE-09-U08
+        slug: 08-diffing
+        title: Binary diffing
+        level: 4
+        path: docs/09-reverse-engineering/08-diffing/
+        lab_id: CSE-09-U08-LAB
+        lab: Two local builds.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U08-L01
+            slug: 01-method
+            title: Diffing two builds
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/09-reverse-engineering/08-diffing/01-method.md
+            summary: Localize a one-line source change in the binary.
+          - id: CSE-09-U08-L02
+            slug: 02-patch
+            title: Confirming a security patch
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/08-diffing/02-patch.md
+            summary: Show a bounds check appear after the rebuild.
+      - id: CSE-09-U09
+        slug: 09-crashes
+        title: Crash triage
+        level: 4
+        path: docs/09-reverse-engineering/09-crashes/
+        lab_id: CSE-09-U09-LAB
+        lab: Local toy program.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U09-L01
+            slug: 01-classes
+            title: Crash classes
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/09-reverse-engineering/09-crashes/01-classes.md
+            summary: Separate null dereference, bounds violation, and abort.
+          - id: CSE-09-U09-L02
+            slug: 02-repro
+            title: Minimizing a local crash
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/09-reverse-engineering/09-crashes/02-repro.md
+            summary: Reduce an input fixture until a sanitizer report is stable.
+      - id: CSE-09-U10
+        slug: 10-capstone
+        title: Reverse engineering capstone
+        level: 4
+        path: docs/09-reverse-engineering/10-capstone/
+        lab_id: CSE-09-U10-LAB
+        lab: Student binary.
+        lab_status: planned
+        lessons:
+          - id: CSE-09-U10-L01
+            slug: 01-brief
+            title: "Capstone brief: document a self-compiled binary"
+            level: 4
+            effort_hours: 10
+            status: planned
+            path: docs/09-reverse-engineering/10-capstone/01-brief.md
+            summary: Explain behavior from the binary and then compare with source.
+  - id: CSE-10
+    slug: 10-exploit-research
+    title: Vulnerability research
+    path: docs/10-exploit-research/index.md
+    objective: Find, explain, patch, and regression-test memory-safety defects in toy programs. Proofs stop at demonstrating the defect and the fix.
+    prerequisites: [CSE-02, CSE-04, CSE-09]
+    units:
+      - id: CSE-10-U01
+        slug: 01-allocators
+        title: Stack and heap internals
+        level: 4
+        path: docs/10-exploit-research/01-allocators/
+        lab_id: CSE-10-U01-LAB
+        lab: Diagram plus a local struct layout program.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U01-L01
+            slug: 01-stack
+            title: Stack frames and adjacent objects
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/01-allocators/01-stack.md
+            summary: Draw a frame and predict what an overflow would be adjacent to.
+          - id: CSE-10-U01-L02
+            slug: 02-heap
+            title: Heap allocation metadata at a conceptual level
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/01-allocators/02-heap.md
+            summary: Explain allocator reuse without a heap exploit.
+      - id: CSE-10-U02
+        slug: 02-bounds
+        title: Bounds errors
+        level: 4
+        path: docs/10-exploit-research/02-bounds/
+        lab_id: CSE-10-U02-LAB
+        lab: Toy function. No shellcode or control-flow hijack.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U02-L01
+            slug: 01-class
+            title: Spatial safety failures
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/02-bounds/01-class.md
+            summary: Classify off-by-one, unchecked copy, and wrong size.
+          - id: CSE-10-U02-L02
+            slug: 02-repair
+            title: Detection and repair
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/02-bounds/02-repair.md
+            summary: ASan report, patch, regression test.
+      - id: CSE-10-U03
+        slug: 03-integers
+        title: Integer and signedness errors
+        level: 4
+        path: docs/10-exploit-research/03-integers/
+        lab_id: CSE-10-U03-LAB
+        lab: Unit tests of wrapping size math.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U03-L01
+            slug: 01-wrap
+            title: Wrap, truncation, and promotion
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/03-integers/01-wrap.md
+            summary: Show a length computation that wraps.
+          - id: CSE-10-U03-L02
+            slug: 02-check
+            title: Checked arithmetic
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/03-integers/02-check.md
+            summary: Use a checked conversion before an allocation size.
+      - id: CSE-10-U04
+        slug: 04-formats
+        title: Format strings
+        level: 3
+        path: docs/10-exploit-research/04-formats/
+        lab_id: CSE-10-U04-LAB
+        lab: Local printf misuse and fix.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U04-L01
+            slug: 01-mechanism
+            title: Format string contracts
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/04-formats/01-mechanism.md
+            summary: Explain why a user string must not be a format. No memory-read payload.
+          - id: CSE-10-U04-L02
+            slug: 02-fix
+            title: Constant formats
+            level: 2
+            effort_hours: 2
+            status: planned
+            path: docs/10-exploit-research/04-formats/02-fix.md
+            summary: Pass user data as an argument and test the output.
+      - id: CSE-10-U05
+        slug: 05-lifetime
+        title: Use-after-free and double-free
+        level: 4
+        path: docs/10-exploit-research/05-lifetime/
+        lab_id: CSE-10-U05-LAB
+        lab: Local toy. No allocator exploit.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U05-L01
+            slug: 01-lifetime
+            title: Lifetime errors
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/05-lifetime/01-lifetime.md
+            summary: Read an ASan lifetime report.
+          - id: CSE-10-U05-L02
+            slug: 02-ownership
+            title: Ownership repair
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/05-lifetime/02-ownership.md
+            summary: Move the object to a unique owner.
+      - id: CSE-10-U06
+        slug: 06-types
+        title: Type confusion
+        level: 4
+        path: docs/10-exploit-research/06-types/
+        lab_id: CSE-10-U06-LAB
+        lab: Local C++ program.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U06-L01
+            slug: 01-casts
+            title: Casts and strict aliasing
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/06-types/01-casts.md
+            summary: Identify an invalid cast.
+          - id: CSE-10-U06-L02
+            slug: 02-variants
+            title: Safer representations
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/06-types/02-variants.md
+            summary: "Replace the cast with a discriminated union or std::variant."
+      - id: CSE-10-U07
+        slug: 07-races
+        title: Race conditions
+        level: 4
+        path: docs/10-exploit-research/07-races/
+        lab_id: CSE-10-U07-LAB
+        lab: Local threads or files.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U07-L01
+            slug: 01-memory
+            title: Data races
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/07-races/01-memory.md
+            summary: Define a data race and a happens-before edge.
+          - id: CSE-10-U07-L02
+            slug: 02-files
+            title: Filesystem races
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/07-races/02-files.md
+            summary: Replace a check-then-act with an atomic open.
+      - id: CSE-10-U08
+        slug: 08-control-flow
+        title: Control-flow concepts
+        level: 4
+        path: docs/10-exploit-research/08-control-flow/
+        lab_id: CSE-10-U08-LAB
+        lab: Conceptual lab with a patched bounds check.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U08-L01
+            slug: 01-integrity
+            title: Control-flow integrity as a goal
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/08-control-flow/01-integrity.md
+            summary: Describe forward and backward edge integrity. No ROP or shellcode.
+          - id: CSE-10-U08-L02
+            slug: 02-design
+            title: Removing the need to hijack control flow in a lab
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/08-control-flow/02-design.md
+            summary: Prefer a proof that shows corrupted state and a patch that restores the check.
+      - id: CSE-10-U09
+        slug: 09-mitigations
+        title: ASLR, NX, PIE, and canaries
+        level: 4
+        path: docs/10-exploit-research/09-mitigations/
+        lab_id: CSE-10-U09-LAB
+        lab: Inspect flags on a local binary. Do not bypass mitigations.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U09-L01
+            slug: 01-mechanisms
+            title: What each mitigation checks
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/09-mitigations/01-mechanisms.md
+            summary: Map a compiler flag to a binary property you can inspect.
+          - id: CSE-10-U09-L02
+            slug: 02-limits
+            title: Residual risk
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/09-mitigations/02-limits.md
+            summary: State a defect class each mitigation does not remove.
+      - id: CSE-10-U10
+        slug: 10-fuzzing
+        title: Fuzzing
+        level: 4
+        path: docs/10-exploit-research/10-fuzzing/
+        lab_id: CSE-10-U10-LAB
+        lab: libFuzzer if the toolchain supports it.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U10-L01
+            slug: 01-design
+            title: Harness design
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/10-fuzzing/01-design.md
+            summary: Fuzz a pure function with a narrow input.
+          - id: CSE-10-U10-L02
+            slug: 02-campaign
+            title: Running a short campaign
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/10-fuzzing/02-campaign.md
+            summary: Record corpus, crashes, and version. Skip if no fuzzer is installed.
+      - id: CSE-10-U11
+        slug: 11-root-cause
+        title: Root-cause analysis
+        level: 4
+        path: docs/10-exploit-research/11-root-cause/
+        lab_id: CSE-10-U11-LAB
+        lab: Written analysis of a lab crash.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U11-L01
+            slug: 01-method
+            title: From symptom to defect
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/10-exploit-research/11-root-cause/01-method.md
+            summary: Write a causal chain a reviewer can dispute.
+          - id: CSE-10-U11-L02
+            slug: 02-impact
+            title: Impact without overclaiming
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/11-root-cause/02-impact.md
+            summary: Separate a crash from code execution.
+      - id: CSE-10-U12
+        slug: 12-poc-labs
+        title: Controlled local proofs
+        level: 4
+        path: docs/10-exploit-research/12-poc-labs/
+        lab_id: CSE-10-U12-LAB
+        lab: Repository toy under labs/10-exploit-research.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U12-L01
+            slug: 01-standard
+            title: Proof standard for this curriculum
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/12-poc-labs/01-standard.md
+            summary: A proof shows the violated invariant on an owned toy. It is not a weaponized exploit.
+          - id: CSE-10-U12-L02
+            slug: 02-example
+            title: Annotated local defect and fix
+            level: 4
+            effort_hours: 5
+            status: planned
+            path: docs/10-exploit-research/12-poc-labs/02-example.md
+            summary: Walk one checked-in toy from failing test to passing test.
+      - id: CSE-10-U13
+        slug: 13-regression
+        title: Regression testing
+        level: 3
+        path: docs/10-exploit-research/13-regression/
+        lab_id: CSE-10-U13-LAB
+        lab: CTest or a Python driver.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U13-L01
+            slug: 01-tests
+            title: Security regression tests
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/10-exploit-research/13-regression/01-tests.md
+            summary: Keep the previously failing input as a test.
+          - id: CSE-10-U13-L02
+            slug: 02-ci
+            title: Running regressions locally
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/10-exploit-research/13-regression/02-ci.md
+            summary: Document the command a later change must pass.
+      - id: CSE-10-U14
+        slug: 14-capstone
+        title: Vulnerability research capstone
+        level: 5
+        path: docs/10-exploit-research/14-capstone/
+        lab_id: CSE-10-U14-LAB
+        lab: Toy binary shipped with the capstone when generated.
+        lab_status: planned
+        lessons:
+          - id: CSE-10-U14-L01
+            slug: 01-brief
+            title: "Capstone brief: patch a toy memory-safety flaw"
+            level: 5
+            effort_hours: 12
+            status: planned
+            path: docs/10-exploit-research/14-capstone/01-brief.md
+            summary: Reproduce a flaw with a non-destructive proof and verify a patch.
+  - id: CSE-11
+    slug: 11-ai
+    title: AI, LLM, and agent security
+    path: docs/11-ai/index.md
+    objective: Evaluate local agents, RAG pipelines, and tool permissions using synthetic data.
+    prerequisites: [CSE-02, CSE-08]
+    units:
+      - id: CSE-11-U01
+        slug: 01-transformers
+        title: Transformers and tokenization
+        level: 3
+        path: docs/11-ai/01-transformers/
+        lab_id: CSE-11-U01-LAB
+        lab: Local tokenizer if installed. Otherwise a small pure-Python tokenizer toy.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U01-L01
+            slug: 01-model
+            title: Transformer data flow
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/01-transformers/01-model.md
+            summary: Trace tokens through attention at a systems level.
+          - id: CSE-11-U01-L02
+            slug: 02-tokens
+            title: Tokenization failures
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/01-transformers/02-tokens.md
+            summary: Show a split that surprises a downstream parser.
+      - id: CSE-11-U02
+        slug: 02-embeddings
+        title: Embeddings and inference
+        level: 3
+        path: docs/11-ai/02-embeddings/
+        lab_id: CSE-11-U02-LAB
+        lab: Local vector math on synthetic sentences.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U02-L01
+            slug: 01-vectors
+            title: Embeddings as approximate meaning
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/02-embeddings/01-vectors.md
+            summary: Explain why nearest neighbor is not authorization.
+          - id: CSE-11-U02-L02
+            slug: 02-inference
+            title: Inference APIs and data handling
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/02-embeddings/02-inference.md
+            summary: Keep synthetic prompts out of logs you would not show a student.
+      - id: CSE-11-U03
+        slug: 03-hierarchy
+        title: Instruction hierarchy
+        level: 3
+        path: docs/11-ai/03-hierarchy/
+        lab_id: CSE-11-U03-LAB
+        lab: Policy engine, not a jailbreak catalog.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U03-L01
+            slug: 01-layers
+            title: System, developer, and user instructions
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/03-hierarchy/01-layers.md
+            summary: Define which layer is allowed to grant a tool.
+          - id: CSE-11-U03-L02
+            slug: 02-conflicts
+            title: Conflicting instructions
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/03-hierarchy/02-conflicts.md
+            summary: Specify a deterministic winner for a local policy engine.
+      - id: CSE-11-U04
+        slug: 04-injection
+        title: Prompt injection evaluation
+        level: 4
+        path: docs/11-ai/04-injection/
+        lab_id: CSE-11-U04-LAB
+        lab: Synthetic corpus in-repo.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U04-L01
+            slug: 01-classes
+            title: Direct and indirect injection
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/04-injection/01-classes.md
+            summary: Classify untrusted text that tries to change the task.
+          - id: CSE-11-U04-L02
+            slug: 02-harness
+            title: Evaluation harness
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/04-injection/02-harness.md
+            summary: Score a local policy on a synthetic corpus. Do not collect bypasses for real assistants.
+      - id: CSE-11-U05
+        slug: 05-rag
+        title: RAG trust boundaries
+        level: 4
+        path: docs/11-ai/05-rag/
+        lab_id: CSE-11-U05-LAB
+        lab: Local documents, synthetic.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U05-L01
+            slug: 01-pipeline
+            title: Ingest, retrieve, and generate
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/05-rag/01-pipeline.md
+            summary: Mark which stage first sees untrusted bytes.
+          - id: CSE-11-U05-L02
+            slug: 02-controls
+            title: Retrieval controls
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/05-rag/02-controls.md
+            summary: Filter by tenant before similarity.
+      - id: CSE-11-U06
+        slug: 06-vectors
+        title: Vector store isolation
+        level: 4
+        path: docs/11-ai/06-vectors/
+        lab_id: CSE-11-U06-LAB
+        lab: Embedded vector store.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U06-L01
+            slug: 01-indexes
+            title: Index per tenant versus metadata filters
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/06-vectors/01-indexes.md
+            summary: Show a filter bug that leaks a synthetic document.
+          - id: CSE-11-U06-L02
+            slug: 02-fix
+            title: Enforce the filter in the query API
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/06-vectors/02-fix.md
+            summary: Regression test the leak.
+      - id: CSE-11-U07
+        slug: 07-tools
+        title: Tool calling
+        level: 4
+        path: docs/11-ai/07-tools/
+        lab_id: CSE-11-U07-LAB
+        lab: Mock tools only.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U07-L01
+            slug: 01-schema
+            title: Tool schemas
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/07-tools/01-schema.md
+            summary: Reject arguments outside the schema.
+          - id: CSE-11-U07-L02
+            slug: 02-side-effects
+            title: Side effects and confirmation
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/07-tools/02-side-effects.md
+            summary: Require a separate allow decision for a mutating tool.
+      - id: CSE-11-U08
+        slug: 08-permissions
+        title: Agent permissions
+        level: 4
+        path: docs/11-ai/08-permissions/
+        lab_id: CSE-11-U08-LAB
+        lab: Local agent loop with mocks.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U08-L01
+            slug: 01-policy
+            title: Capability policy
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/08-permissions/01-policy.md
+            summary: Grant the minimum tool set per task.
+          - id: CSE-11-U08-L02
+            slug: 02-tests
+            title: Permission tests
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/08-permissions/02-tests.md
+            summary: Assert a denied tool call does not run.
+      - id: CSE-11-U09
+        slug: 09-mcp
+        title: MCP
+        level: 4
+        path: docs/11-ai/09-mcp/
+        lab_id: CSE-11-U09-LAB
+        lab: Local MCP or a fixture conversation if no SDK is installed.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U09-L01
+            slug: 01-architecture
+            title: MCP roles and messages
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/09-mcp/01-architecture.md
+            summary: Describe server, client, and tool exposure.
+          - id: CSE-11-U09-L02
+            slug: 02-security
+            title: MCP permission boundaries
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/09-mcp/02-security.md
+            summary: Prevent a server from receiving a synthetic secret it does not need.
+      - id: CSE-11-U10
+        slug: 10-memory
+        title: Memory integrity
+        level: 4
+        path: docs/11-ai/10-memory/
+        lab_id: CSE-11-U10-LAB
+        lab: Local memory file.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U10-L01
+            slug: 01-stores
+            title: Agent memory stores
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/10-memory/01-stores.md
+            summary: Treat memory as untrusted input on the next turn.
+          - id: CSE-11-U10-L02
+            slug: 02-poison
+            title: Synthetic memory poisoning
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/10-memory/02-poison.md
+            summary: Detect a memory write that changes policy.
+      - id: CSE-11-U11
+        slug: 11-output
+        title: Output handling
+        level: 3
+        path: docs/11-ai/11-output/
+        lab_id: CSE-11-U11-LAB
+        lab: Local sinks.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U11-L01
+            slug: 01-sinks
+            title: "Sinks: HTML, shell, SQL, files"
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/11-ai/11-output/01-sinks.md
+            summary: Encode or parameterize model output for each sink.
+          - id: CSE-11-U11-L02
+            slug: 02-tests
+            title: Sink tests
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/11-output/02-tests.md
+            summary: A synthetic model reply cannot break the local sink.
+      - id: CSE-11-U12
+        slug: 12-supply
+        title: Supply chain
+        level: 3
+        path: docs/11-ai/12-supply/
+        lab_id: CSE-11-U12-LAB
+        lab: Fixture manifest. No remote install required.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U12-L01
+            slug: 01-artifacts
+            title: Models, datasets, and plugins
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/12-supply/01-artifacts.md
+            summary: Pin a component and record its hash.
+          - id: CSE-11-U12-L02
+            slug: 02-review
+            title: Reviewing a plugin manifest
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/12-supply/02-review.md
+            summary: List tools a plugin would gain.
+      - id: CSE-11-U13
+        slug: 13-metrics
+        title: Evaluation metrics
+        level: 4
+        path: docs/11-ai/13-metrics/
+        lab_id: CSE-11-U13-LAB
+        lab: Score the local harness.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U13-L01
+            slug: 01-metrics
+            title: Security metrics versus quality metrics
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/13-metrics/01-metrics.md
+            summary: Define a deny-rate that is not a usefulness score.
+          - id: CSE-11-U13-L02
+            slug: 02-reporting
+            title: Reporting an evaluation
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/13-metrics/02-reporting.md
+            summary: Include corpus size, version, and known blind spots.
+      - id: CSE-11-U14
+        slug: 14-repro
+        title: Research reproducibility
+        level: 4
+        path: docs/11-ai/14-repro/
+        lab_id: CSE-11-U14-LAB
+        lab: One recorded local experiment.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U14-L01
+            slug: 01-protocol
+            title: Experiment protocol
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/11-ai/14-repro/01-protocol.md
+            summary: Freeze inputs, code, and expected metric.
+          - id: CSE-11-U14-L02
+            slug: 02-limits
+            title: What not to claim
+            level: 4
+            effort_hours: 2
+            status: planned
+            path: docs/11-ai/14-repro/02-limits.md
+            summary: Label an unevaluated model behavior as unverified.
+      - id: CSE-11-U15
+        slug: 15-capstone
+        title: Agent security capstone
+        level: 5
+        path: docs/11-ai/15-capstone/
+        lab_id: CSE-11-U15-LAB
+        lab: Student agent. Secrets must be synthetic.
+        lab_status: planned
+        lessons:
+          - id: CSE-11-U15-L01
+            slug: 01-brief
+            title: "Capstone brief: local agent and synthetic secrets"
+            level: 5
+            effort_hours: 14
+            status: planned
+            path: docs/11-ai/15-capstone/01-brief.md
+            summary: Build a local agent with mock tools and evaluate permission enforcement.
+  - id: CSE-12
+    slug: 12-cloud
+    title: Cloud and infrastructure security
+    path: docs/12-cloud/index.md
+    objective: Assess cloud and container configuration with local substitutes where no cloud account exists.
+    prerequisites: [CSE-03, CSE-04]
+    units:
+      - id: CSE-12-U01
+        slug: 01-providers
+        title: AWS, Azure, and GCP architecture
+        level: 3
+        path: docs/12-cloud/01-providers/
+        lab_id: CSE-12-U01-LAB
+        lab: Diagram and fixture policies.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U01-L01
+            slug: 01-map
+            title: Account, project, and network maps
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/12-cloud/01-providers/01-map.md
+            summary: "Compare the three providers' isolation primitives."
+          - id: CSE-12-U01-L02
+            slug: 02-local
+            title: What a local lab can and cannot represent
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/12-cloud/01-providers/02-local.md
+            summary: Avoid claiming a Docker run is a cloud account boundary.
+      - id: CSE-12-U02
+        slug: 02-iam
+        title: IAM
+        level: 3
+        path: docs/12-cloud/02-iam/
+        lab_id: CSE-12-U02-LAB
+        lab: Fixture JSON or YAML. No live account required.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U02-L01
+            slug: 01-policies
+            title: Policy evaluation
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/12-cloud/02-iam/01-policies.md
+            summary: Explain allow, deny, and resource scope.
+          - id: CSE-12-U02-L02
+            slug: 02-review
+            title: Reviewing a synthetic policy
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/12-cloud/02-iam/02-review.md
+            summary: Find a wildcard action in a fixture and narrow it.
+      - id: CSE-12-U03
+        slug: 03-network
+        title: Network boundaries
+        level: 3
+        path: docs/12-cloud/03-network/
+        lab_id: CSE-12-U03-LAB
+        lab: Diagram or local container network.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U03-L01
+            slug: 01-vpcs
+            title: Private networks and public edges
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/03-network/01-vpcs.md
+            summary: Place a service relative to an internet gateway.
+          - id: CSE-12-U03-L02
+            slug: 02-private
+            title: Private service access
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/03-network/02-private.md
+            summary: State how an admin path should differ from a user path.
+      - id: CSE-12-U04
+        slug: 04-storage
+        title: Object storage
+        level: 3
+        path: docs/12-cloud/04-storage/
+        lab_id: CSE-12-U04-LAB
+        lab: Fixture policy.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U04-L01
+            slug: 01-acls
+            title: Buckets, objects, and public access
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/04-storage/01-acls.md
+            summary: Identify a public-read fixture.
+          - id: CSE-12-U04-L02
+            slug: 02-encryption
+            title: Encryption and key ownership
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/04-storage/02-encryption.md
+            summary: Separate TLS in transit from object encryption.
+      - id: CSE-12-U05
+        slug: 05-docker
+        title: Docker
+        level: 3
+        path: docs/12-cloud/05-docker/
+        lab_id: CSE-12-U05-LAB
+        lab: Local engine if installed. Otherwise fixture review and blocked execution.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U05-L01
+            slug: 01-model
+            title: Images, containers, and the daemon
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/05-docker/01-model.md
+            summary: Explain why the daemon is a high-privilege boundary.
+          - id: CSE-12-U05-L02
+            slug: 02-runtime
+            title: Runtime configuration review
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/12-cloud/05-docker/02-runtime.md
+            summary: Review a compose file for privileged mode and mounts.
+      - id: CSE-12-U06
+        slug: 06-kubernetes
+        title: Kubernetes
+        level: 4
+        path: docs/12-cloud/06-kubernetes/
+        lab_id: CSE-12-U06-LAB
+        lab: kind or minikube if present.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U06-L01
+            slug: 01-objects
+            title: API objects and RBAC
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/12-cloud/06-kubernetes/01-objects.md
+            summary: Read a RoleBinding fixture.
+          - id: CSE-12-U06-L02
+            slug: 02-pods
+            title: Pod security
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/12-cloud/06-kubernetes/02-pods.md
+            summary: Reject a privileged pod in a local policy test.
+      - id: CSE-12-U07
+        slug: 07-cicd
+        title: CI/CD
+        level: 3
+        path: docs/12-cloud/07-cicd/
+        lab_id: CSE-12-U07-LAB
+        lab: Fixture pipeline.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U07-L01
+            slug: 01-pipelines
+            title: Pipeline trust
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/07-cicd/01-pipelines.md
+            summary: Identify a secret printed in a log.
+          - id: CSE-12-U07-L02
+            slug: 02-permissions
+            title: Pipeline permissions
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/07-cicd/02-permissions.md
+            summary: Narrow a token used by a job.
+      - id: CSE-12-U08
+        slug: 08-secrets
+        title: Secrets management
+        level: 3
+        path: docs/12-cloud/08-secrets/
+        lab_id: CSE-12-U08-LAB
+        lab: Local env file ignored by git.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U08-L01
+            slug: 01-storage
+            title: Secret storage
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/08-secrets/01-storage.md
+            summary: Keep a synthetic secret out of git.
+          - id: CSE-12-U08-L02
+            slug: 02-rotation
+            title: Rotation and consumers
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/08-secrets/02-rotation.md
+            summary: Describe a consumer that would keep using a revoked secret.
+      - id: CSE-12-U09
+        slug: 09-iac
+        title: Infrastructure as code
+        level: 3
+        path: docs/12-cloud/09-iac/
+        lab_id: CSE-12-U09-LAB
+        lab: Fixture plan.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U09-L01
+            slug: 01-review
+            title: Reviewing a plan
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/12-cloud/09-iac/01-review.md
+            summary: Read a plan for a security-relevant diff.
+          - id: CSE-12-U09-L02
+            slug: 02-policy
+            title: Policy as code
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/09-iac/02-policy.md
+            summary: Encode one rule as an automated check.
+      - id: CSE-12-U10
+        slug: 10-logging
+        title: Logging
+        level: 3
+        path: docs/12-cloud/10-logging/
+        lab_id: CSE-12-U10-LAB
+        lab: Fixture events.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U10-L01
+            slug: 01-events
+            title: Control-plane and data-plane logs
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/10-logging/01-events.md
+            summary: Choose logs that evidence an IAM change.
+          - id: CSE-12-U10-L02
+            slug: 02-retention
+            title: Retention and access to logs
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/12-cloud/10-logging/02-retention.md
+            summary: Protect logs from the principal they monitor.
+      - id: CSE-12-U11
+        slug: 11-assessment
+        title: Configuration assessment
+        level: 4
+        path: docs/12-cloud/11-assessment/
+        lab_id: CSE-12-U11-LAB
+        lab: Fixture or local containers.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U11-L01
+            slug: 01-method
+            title: Assessment method
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/11-assessment/01-method.md
+            summary: Scope an account or a local substitute.
+          - id: CSE-12-U11-L02
+            slug: 02-report
+            title: Writing the configuration finding
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/12-cloud/11-assessment/02-report.md
+            summary: Include the control, evidence, and fix.
+      - id: CSE-12-U12
+        slug: 12-capstone
+        title: Cloud capstone
+        level: 4
+        path: docs/12-cloud/12-capstone/
+        lab_id: CSE-12-U12-LAB
+        lab: Student environment.
+        lab_status: planned
+        lessons:
+          - id: CSE-12-U12-L01
+            slug: 01-brief
+            title: "Capstone brief: sandbox or local container audit"
+            level: 4
+            effort_hours: 10
+            status: planned
+            path: docs/12-cloud/12-capstone/01-brief.md
+            summary: Audit a sandbox account or a local container environment.
+  - id: CSE-13
+    slug: 13-red-team
+    title: Authorized adversary simulation and detection
+    path: docs/13-red-team/index.md
+    objective: Plan scoped simulations, map technique classes to detection, and verify remediation. This package does not provide intrusion procedures.
+    prerequisites: [CSE-03, CSE-04, CSE-05, CSE-07]
+    units:
+      - id: CSE-13-U01
+        slug: 01-roe
+        title: Rules of engagement
+        level: 3
+        path: docs/13-red-team/01-roe/
+        lab_id: CSE-13-U01-LAB
+        lab: Write a lab ROE for a loopback exercise.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U01-L01
+            slug: 01-scope
+            title: Scope, targets, and stop conditions
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/01-roe/01-scope.md
+            summary: Write an authorization that names systems and forbidden actions.
+          - id: CSE-13-U01-L02
+            slug: 02-safety
+            title: Safety, data, and emergency stop
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/01-roe/02-safety.md
+            summary: Define how to halt and whom to call.
+      - id: CSE-13-U02
+        slug: 02-threat-modeling
+        title: Threat modeling
+        level: 3
+        path: docs/13-red-team/02-threat-modeling/
+        lab_id: CSE-13-U02-LAB
+        lab: Model the foundations client/server.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U02-L01
+            slug: 01-methods
+            title: Data-flow and STRIDE
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/13-red-team/02-threat-modeling/01-methods.md
+            summary: Produce a data-flow diagram and threats per boundary.
+          - id: CSE-13-U02-L02
+            slug: 02-priorities
+            title: Prioritizing threats
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/02-threat-modeling/02-priorities.md
+            summary: Rank by impact and exposure using evidence, not a catalog dump.
+      - id: CSE-13-U03
+        slug: 03-attack
+        title: "MITRE ATT&CK as a language"
+        level: 3
+        path: docs/13-red-team/03-attack/
+        lab_id: CSE-13-U03-LAB
+        lab: "Map one lab detection to a technique ID after checking the ATT&CK site."
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U03-L01
+            slug: 01-model
+            title: Tactics, techniques, and procedures
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/03-attack/01-model.md
+            summary: "Use ATT&CK to name a behavior. Do not expand a technique into an attack procedure."
+          - id: CSE-13-U03-L02
+            slug: 02-coverage
+            title: Coverage statements
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/03-attack/02-coverage.md
+            summary: Say which technique class a log can support.
+      - id: CSE-13-U04
+        slug: 04-paths
+        title: Attack-path graphs
+        level: 4
+        path: docs/13-red-team/04-paths/
+        lab_id: CSE-13-U04-LAB
+        lab: Synthetic graph.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U04-L01
+            slug: 01-edges
+            title: Edges as permissions and trust
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/13-red-team/04-paths/01-edges.md
+            summary: Build a graph from configuration, not from exploited hosts.
+          - id: CSE-13-U04-L02
+            slug: 02-cuts
+            title: Cuts and fixes
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/04-paths/02-cuts.md
+            summary: Remove an edge by a configuration change.
+      - id: CSE-13-U05
+        slug: 05-simulation
+        title: Controlled simulation design
+        level: 4
+        path: docs/13-red-team/05-simulation/
+        lab_id: CSE-13-U05-LAB
+        lab: Generate a synthetic authentication-failure burst locally.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U05-L01
+            slug: 01-design
+            title: Simulation design
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/13-red-team/05-simulation/01-design.md
+            summary: Specify a benign signal the defender should see.
+          - id: CSE-13-U05-L02
+            slug: 02-ethics
+            title: Limits of simulation
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/05-simulation/02-ethics.md
+            summary: Exclude malware, credential theft, persistence, and unowned systems.
+      - id: CSE-13-U06
+        slug: 06-opsec
+        title: Research privacy and accountability
+        level: 3
+        path: docs/13-red-team/06-opsec/
+        lab_id: CSE-13-U06-LAB
+        lab: Write a data-handling note.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U06-L01
+            slug: 01-privacy
+            title: Protecting engagement data
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/06-opsec/01-privacy.md
+            summary: Minimize collected data and protect the report.
+          - id: CSE-13-U06-L02
+            slug: 02-accountability
+            title: Accountability
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/13-red-team/06-opsec/02-accountability.md
+            summary: Keep an activity log. Privacy is not concealment from the authorizing party.
+      - id: CSE-13-U07
+        slug: 07-evidence
+        title: Evidence handling
+        level: 3
+        path: docs/13-red-team/07-evidence/
+        lab_id: CSE-13-U07-LAB
+        lab: Hash a lab note.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U07-L01
+            slug: 01-collection
+            title: What to collect
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/07-evidence/01-collection.md
+            summary: Collect the minimum that supports the claim.
+          - id: CSE-13-U07-L02
+            slug: 02-integrity
+            title: Integrity of notes
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/07-evidence/02-integrity.md
+            summary: Timestamp and hash evidence files.
+      - id: CSE-13-U08
+        slug: 08-detection
+        title: Detection engineering
+        level: 4
+        path: docs/13-red-team/08-detection/
+        lab_id: CSE-13-U08-LAB
+        lab: Local rule over a fixture log.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U08-L01
+            slug: 01-rules
+            title: Detection requirements
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/13-red-team/08-detection/01-rules.md
+            summary: Write a rule from a behavior and a log field.
+          - id: CSE-13-U08-L02
+            slug: 02-tests
+            title: True positive and true negative
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/08-detection/02-tests.md
+            summary: Test the rule on synthetic events.
+      - id: CSE-13-U09
+        slug: 09-purple
+        title: Purple teaming
+        level: 4
+        path: docs/13-red-team/09-purple/
+        lab_id: CSE-13-U09-LAB
+        lab: Local log fixture.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U09-L01
+            slug: 01-loop
+            title: Hypothesis, signal, and gap
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/13-red-team/09-purple/01-loop.md
+            summary: Run one loop where the signal is a log event you emit on purpose.
+          - id: CSE-13-U09-L02
+            slug: 02-tune
+            title: Tuning without hiding the behavior
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/09-purple/02-tune.md
+            summary: Reduce noise by narrowing the predicate.
+      - id: CSE-13-U10
+        slug: 10-reporting
+        title: Rollback and reporting
+        level: 3
+        path: docs/13-red-team/10-reporting/
+        lab_id: CSE-13-U10-LAB
+        lab: Report template filled with lab data.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U10-L01
+            slug: 01-rollback
+            title: Rollback
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/13-red-team/10-reporting/01-rollback.md
+            summary: Restore the lab and show the baseline.
+          - id: CSE-13-U10-L02
+            slug: 02-report
+            title: Simulation report
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/13-red-team/10-reporting/02-report.md
+            summary: Write findings, detection gaps, and fixes.
+      - id: CSE-13-U11
+        slug: 11-capstone
+        title: Simulation capstone
+        level: 5
+        path: docs/13-red-team/11-capstone/
+        lab_id: CSE-13-U11-LAB
+        lab: Student lab.
+        lab_status: planned
+        lessons:
+          - id: CSE-13-U11-L01
+            slug: 01-brief
+            title: "Capstone brief: lab simulation with telemetry"
+            level: 5
+            effort_hours: 14
+            status: planned
+            path: docs/13-red-team/11-capstone/01-brief.md
+            summary: Document a lab simulation, telemetry, and remediation verification.
+  - id: CSE-14
+    slug: 14-bug-bounty
+    title: Bug bounty and disclosure
+    path: docs/14-bug-bounty/index.md
+    objective: Scope, test, and report vulnerabilities in authorized programs and local labs.
+    prerequisites: [CSE-07]
+    units:
+      - id: CSE-14-U01
+        slug: 01-scope
+        title: Program scope
+        level: 3
+        path: docs/14-bug-bounty/01-scope/
+        lab_id: CSE-14-U01-LAB
+        lab: Annotate a sample policy in the repo.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U01-L01
+            slug: 01-reading
+            title: Reading a scope
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/01-scope/01-reading.md
+            summary: Translate a policy into allowed and forbidden assets.
+          - id: CSE-14-U01-L02
+            slug: 02-conflicts
+            title: When a test would leave scope
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/14-bug-bounty/01-scope/02-conflicts.md
+            summary: Stop and re-scope.
+      - id: CSE-14-U02
+        slug: 02-assets
+        title: Asset inventory
+        level: 3
+        path: docs/14-bug-bounty/02-assets/
+        lab_id: CSE-14-U02-LAB
+        lab: Inventory a local lab.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U02-L01
+            slug: 01-inventory
+            title: Building an inventory
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/02-assets/01-inventory.md
+            summary: Record ownership evidence before testing.
+          - id: CSE-14-U02-L02
+            slug: 02-changes
+            title: Handling scope changes
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/14-bug-bounty/02-assets/02-changes.md
+            summary: Drop an asset when ownership is unclear.
+      - id: CSE-14-U03
+        slug: 03-architecture
+        title: Architecture mapping
+        level: 3
+        path: docs/14-bug-bounty/03-architecture/
+        lab_id: CSE-14-U03-LAB
+        lab: Map the local web lab.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U03-L01
+            slug: 01-map
+            title: Mapping from observation
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/14-bug-bounty/03-architecture/01-map.md
+            summary: Draw components you can justify.
+          - id: CSE-14-U03-L02
+            slug: 02-hypotheses
+            title: Where to look next
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/03-architecture/02-hypotheses.md
+            summary: Derive tests from the map.
+      - id: CSE-14-U04
+        slug: 04-hypotheses
+        title: Manual test hypotheses
+        level: 3
+        path: docs/14-bug-bounty/04-hypotheses/
+        lab_id: CSE-14-U04-LAB
+        lab: Three hypotheses against a local lab.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U04-L01
+            slug: 01-writing
+            title: Writing a falsifiable hypothesis
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/04-hypotheses/01-writing.md
+            summary: State the observation that would disprove it.
+          - id: CSE-14-U04-L02
+            slug: 02-records
+            title: Test records
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/04-hypotheses/02-records.md
+            summary: Record negative tests.
+      - id: CSE-14-U05
+        slug: 05-logic
+        title: Authorization and business logic
+        level: 4
+        path: docs/14-bug-bounty/05-logic/
+        lab_id: CSE-14-U05-LAB
+        lab: Local app.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U05-L01
+            slug: 01-authz
+            title: Authorization hypotheses
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/14-bug-bounty/05-logic/01-authz.md
+            summary: Test object access with two synthetic users.
+          - id: CSE-14-U05-L02
+            slug: 02-logic
+            title: Business-logic hypotheses
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/14-bug-bounty/05-logic/02-logic.md
+            summary: Test a state transition the UI hides but the server must enforce.
+      - id: CSE-14-U06
+        slug: 06-false-positives
+        title: False positive elimination
+        level: 3
+        path: docs/14-bug-bounty/06-false-positives/
+        lab_id: CSE-14-U06-LAB
+        lab: Review a sample weak report.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U06-L01
+            slug: 01-classes
+            title: Common false positives
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/06-false-positives/01-classes.md
+            summary: Separate missing headers from demonstrated impact.
+          - id: CSE-14-U06-L02
+            slug: 02-method
+            title: Disconfirming a finding
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/06-false-positives/02-method.md
+            summary: Try to refute your own report.
+      - id: CSE-14-U07
+        slug: 07-impact
+        title: Minimal impact validation
+        level: 3
+        path: docs/14-bug-bounty/07-impact/
+        lab_id: CSE-14-U07-LAB
+        lab: Local demonstration standard.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U07-L01
+            slug: 01-minimum
+            title: Minimum evidence
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/07-impact/01-minimum.md
+            summary: Prove impact with the smallest local demonstration.
+          - id: CSE-14-U07-L02
+            slug: 02-stop
+            title: Stopping conditions
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/14-bug-bounty/07-impact/02-stop.md
+            summary: Do not access real personal data or extend access.
+      - id: CSE-14-U08
+        slug: 08-scoring
+        title: CWE and CVSS
+        level: 3
+        path: docs/14-bug-bounty/08-scoring/
+        lab_id: CSE-14-U08-LAB
+        lab: Score a lab finding. Check CWE and CVSS documents while writing.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U08-L01
+            slug: 01-cwe
+            title: Choosing a CWE
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/08-scoring/01-cwe.md
+            summary: Pick the weakness, not a neighboring one.
+          - id: CSE-14-U08-L02
+            slug: 02-cvss
+            title: Scoring and its limits
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/08-scoring/02-cvss.md
+            summary: Score from the demonstrated impact and list assumptions.
+      - id: CSE-14-U09
+        slug: 09-reports
+        title: Report writing
+        level: 3
+        path: docs/14-bug-bounty/09-reports/
+        lab_id: CSE-14-U09-LAB
+        lab: Write a report for a local finding.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U09-L01
+            slug: 01-structure
+            title: Report structure
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/09-reports/01-structure.md
+            summary: Use the report template.
+          - id: CSE-14-U09-L02
+            slug: 02-quality
+            title: Reproducibility review
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/09-reports/02-quality.md
+            summary: A second person can follow the lab steps.
+      - id: CSE-14-U10
+        slug: 10-disclosure
+        title: Disclosure and retesting
+        level: 3
+        path: docs/14-bug-bounty/10-disclosure/
+        lab_id: CSE-14-U10-LAB
+        lab: Retest the local patch.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U10-L01
+            slug: 01-coordination
+            title: Coordinated disclosure
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/10-disclosure/01-coordination.md
+            summary: Describe contact, timelines, and silence.
+          - id: CSE-14-U10-L02
+            slug: 02-retest
+            title: Retest
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/14-bug-bounty/10-disclosure/02-retest.md
+            summary: Show the fix holds and the side effect you care about is gone.
+      - id: CSE-14-U11
+        slug: 11-capstone
+        title: Disclosure capstone
+        level: 4
+        path: docs/14-bug-bounty/11-capstone/
+        lab_id: CSE-14-U11-LAB
+        lab: Local lab finding.
+        lab_status: planned
+        lessons:
+          - id: CSE-14-U11-L01
+            slug: 01-brief
+            title: "Capstone brief: professional lab report"
+            level: 4
+            effort_hours: 8
+            status: planned
+            path: docs/14-bug-bounty/11-capstone/01-brief.md
+            summary: Produce a report with reproducible evidence for a lab vulnerability.
+  - id: CSE-15
+    slug: 15-tooling
+    title: Security tools and automation
+    path: docs/15-tooling/index.md
+    objective: Automate scoped assessment tasks with tested tools and structured output.
+    prerequisites: [CSE-02]
+    units:
+      - id: CSE-15-U01
+        slug: 01-observation
+        title: Nmap and Wireshark
+        level: 3
+        path: docs/15-tooling/01-observation/
+        lab_id: CSE-15-U01-LAB
+        lab: Loopback or fixture pcap. Blocked if the tool is absent.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U01-L01
+            slug: 01-nmap
+            title: Nmap as a scoped prober
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/01-observation/01-nmap.md
+            summary: Document flags used against loopback only until a lab network exists.
+          - id: CSE-15-U01-L02
+            slug: 02-wireshark
+            title: Wireshark display filters
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/01-observation/02-wireshark.md
+            summary: Filter a local capture.
+      - id: CSE-15-U02
+        slug: 02-burp
+        title: Burp Suite
+        level: 3
+        path: docs/15-tooling/02-burp/
+        lab_id: CSE-15-U02-LAB
+        lab: Blocked if Burp is not installed.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U02-L01
+            slug: 01-proxy
+            title: Local intercept proxy
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/02-burp/01-proxy.md
+            summary: Proxy a loopback app.
+          - id: CSE-15-U02-L02
+            slug: 02-repeater
+            title: Repeating a request you are allowed to send
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/02-burp/02-repeater.md
+            summary: Modify one parameter of a local request and record the result.
+      - id: CSE-15-U03
+        slug: 03-debuggers
+        title: GDB and Ghidra
+        level: 3
+        path: docs/15-tooling/03-debuggers/
+        lab_id: CSE-15-U03-LAB
+        lab: Prefer LLDB on this host.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U03-L01
+            slug: 01-place
+            title: Where these tools fit
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/15-tooling/03-debuggers/01-place.md
+            summary: Cross-link the reverse engineering units.
+          - id: CSE-15-U03-L02
+            slug: 02-automation
+            title: Automating a local debugger check
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/15-tooling/03-debuggers/02-automation.md
+            summary: Script LLDB or GDB only against a binary you compiled.
+      - id: CSE-15-U04
+        slug: 04-sysinternals
+        title: Sysinternals
+        level: 3
+        path: docs/15-tooling/04-sysinternals/
+        lab_id: CSE-15-U04-LAB
+        lab: Windows only.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U04-L01
+            slug: 01-suite
+            title: Process, autoruns, and handle inspection
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/04-sysinternals/01-suite.md
+            summary: Describe the evidence each tool class produces.
+          - id: CSE-15-U04-L02
+            slug: 02-lab
+            title: Lab use
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/04-sysinternals/02-lab.md
+            summary: Requires Windows. Mark blocked otherwise.
+      - id: CSE-15-U05
+        slug: 05-scapy
+        title: Scapy
+        level: 3
+        path: docs/15-tooling/05-scapy/
+        lab_id: CSE-15-U05-LAB
+        lab: Blocked if Scapy or privileges are missing.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U05-L01
+            slug: 01-craft
+            title: Crafting a packet to yourself
+            level: 3
+            effort_hours: 4
+            status: planned
+            path: docs/15-tooling/05-scapy/01-craft.md
+            summary: Send a packet to loopback and parse the reply you generated.
+          - id: CSE-15-U05-L02
+            slug: 02-safety
+            title: Safety limits
+            level: 3
+            effort_hours: 2
+            status: planned
+            path: docs/15-tooling/05-scapy/02-safety.md
+            summary: Refuse destinations outside an allowlist.
+      - id: CSE-15-U06
+        slug: 06-static
+        title: Static analysis
+        level: 3
+        path: docs/15-tooling/06-static/
+        lab_id: CSE-15-U06-LAB
+        lab: Local source.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U06-L01
+            slug: 01-compilers
+            title: Compiler warnings as analyzers
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/06-static/01-compilers.md
+            summary: Turn on warnings and treat a new warning as a finding.
+          - id: CSE-15-U06-L02
+            slug: 02-clang-tidy
+            title: clang-tidy when available
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/06-static/02-clang-tidy.md
+            summary: Run one check on a lab target.
+      - id: CSE-15-U07
+        slug: 07-fuzzers
+        title: Fuzzers
+        level: 4
+        path: docs/15-tooling/07-fuzzers/
+        lab_id: CSE-15-U07-LAB
+        lab: Blocked if no fuzzer exists.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U07-L01
+            slug: 01-choice
+            title: Choosing a fuzzer
+            level: 4
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/07-fuzzers/01-choice.md
+            summary: Match the fuzzer to the harness.
+          - id: CSE-15-U07-L02
+            slug: 02-run
+            title: A short local run
+            level: 4
+            effort_hours: 4
+            status: planned
+            path: docs/15-tooling/07-fuzzers/02-run.md
+            summary: Record the actual command and result.
+      - id: CSE-15-U08
+        slug: 08-parsing
+        title: Structured output parsing
+        level: 3
+        path: docs/15-tooling/08-parsing/
+        lab_id: CSE-15-U08-LAB
+        lab: Parser tests.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U08-L01
+            slug: 01-formats
+            title: JSON and XML tool output
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/08-parsing/01-formats.md
+            summary: Parse a fixture rather than scraping prose.
+          - id: CSE-15-U08-L02
+            slug: 02-errors
+            title: Partial and hostile output
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/08-parsing/02-errors.md
+            summary: Fail closed on a truncated document.
+      - id: CSE-15-U09
+        slug: 09-cpp-tools
+        title: C++ tooling
+        level: 3
+        path: docs/15-tooling/09-cpp-tools/
+        lab_id: CSE-15-U09-LAB
+        lab: CMake or clang++.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U09-L01
+            slug: 01-cli
+            title: A C++ command line utility
+            level: 3
+            effort_hours: 5
+            status: planned
+            path: docs/15-tooling/09-cpp-tools/01-cli.md
+            summary: Build a utility that emits a versioned JSON report.
+          - id: CSE-15-U09-L02
+            slug: 02-tests
+            title: Tests for the utility
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/09-cpp-tools/02-tests.md
+            summary: Cover bad input and an allowlist.
+      - id: CSE-15-U10
+        slug: 10-automation
+        title: Test automation
+        level: 3
+        path: docs/15-tooling/10-automation/
+        lab_id: CSE-15-U10-LAB
+        lab: Python or CTest runner.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U10-L01
+            slug: 01-layout
+            title: Test layout
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/10-automation/01-layout.md
+            summary: Keep fast tests separate from privileged tests.
+          - id: CSE-15-U10-L02
+            slug: 02-runner
+            title: A local runner
+            level: 3
+            effort_hours: 3
+            status: planned
+            path: docs/15-tooling/10-automation/02-runner.md
+            summary: Return non-zero on failure.
+      - id: CSE-15-U11
+        slug: 11-capstone
+        title: Toolkit capstone
+        level: 4
+        path: docs/15-tooling/11-capstone/
+        lab_id: CSE-15-U11-LAB
+        lab: Student toolkit.
+        lab_status: planned
+        lessons:
+          - id: CSE-15-U11-L01
+            slug: 01-brief
+            title: "Capstone brief: scoped assessment toolkit"
+            level: 4
+            effort_hours: 12
+            status: planned
+            path: docs/15-tooling/11-capstone/01-brief.md
+            summary: Build a toolkit with tests and structured reports.
+  - id: CSE-16
+    slug: 16-capstones
+    title: Integrated practical assessments
+    path: docs/16-capstones/index.md
+    objective: Complete unseen-style assessments that combine earlier packages. Briefs do not include walkthrough solutions.
+    prerequisites: [CSE-03, CSE-04, CSE-07, CSE-14]
+    units:
+      - id: CSE-16-U01
+        slug: 01-network
+        title: Network assessment
+        level: 4
+        path: docs/16-capstones/01-network/
+        lab_id: CSE-16-U01-LAB
+        lab: Student-provided isolated lab.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U01-L01
+            slug: 01-brief
+            title: "Assessment brief: isolated network"
+            level: 4
+            effort_hours: 8
+            status: planned
+            path: docs/16-capstones/01-network/01-brief.md
+            summary: Assess an isolated network and report findings.
+      - id: CSE-16-U02
+        slug: 02-linux
+        title: Linux assessment
+        level: 4
+        path: docs/16-capstones/02-linux/
+        lab_id: CSE-16-U02-LAB
+        lab: Linux VM.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U02-L01
+            slug: 01-brief
+            title: "Assessment brief: Linux host"
+            level: 4
+            effort_hours: 8
+            status: planned
+            path: docs/16-capstones/02-linux/01-brief.md
+            summary: Assess an isolated Linux host configuration.
+      - id: CSE-16-U03
+        slug: 03-windows
+        title: Windows assessment
+        level: 4
+        path: docs/16-capstones/03-windows/
+        lab_id: CSE-16-U03-LAB
+        lab: Windows VM.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U03-L01
+            slug: 01-brief
+            title: "Assessment brief: Windows host"
+            level: 4
+            effort_hours: 8
+            status: planned
+            path: docs/16-capstones/03-windows/01-brief.md
+            summary: Assess an isolated Windows host configuration.
+      - id: CSE-16-U04
+        slug: 04-web
+        title: Web and API assessment
+        level: 4
+        path: docs/16-capstones/04-web/
+        lab_id: CSE-16-U04-LAB
+        lab: Local app.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U04-L01
+            slug: 01-brief
+            title: "Assessment brief: local web and API"
+            level: 4
+            effort_hours: 10
+            status: planned
+            path: docs/16-capstones/04-web/01-brief.md
+            summary: Assess a local application and write a disclosure-style report.
+      - id: CSE-16-U05
+        slug: 05-cloud
+        title: Cloud assessment
+        level: 4
+        path: docs/16-capstones/05-cloud/
+        lab_id: CSE-16-U05-LAB
+        lab: Sandbox or local substitute.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U05-L01
+            slug: 01-brief
+            title: "Assessment brief: sandbox or containers"
+            level: 4
+            effort_hours: 8
+            status: planned
+            path: docs/16-capstones/05-cloud/01-brief.md
+            summary: Assess sandbox cloud configuration or local containers.
+      - id: CSE-16-U06
+        slug: 06-ai
+        title: AI agent assessment
+        level: 5
+        path: docs/16-capstones/06-ai/
+        lab_id: CSE-16-U06-LAB
+        lab: Local agent.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U06-L01
+            slug: 01-brief
+            title: "Assessment brief: local agent"
+            level: 5
+            effort_hours: 8
+            status: planned
+            path: docs/16-capstones/06-ai/01-brief.md
+            summary: Evaluate permissions of a local agent with synthetic secrets.
+      - id: CSE-16-U07
+        slug: 07-binary
+        title: Binary research
+        level: 5
+        path: docs/16-capstones/07-binary/
+        lab_id: CSE-16-U07-LAB
+        lab: Toy binary.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U07-L01
+            slug: 01-brief
+            title: "Assessment brief: toy binary"
+            level: 5
+            effort_hours: 10
+            status: planned
+            path: docs/16-capstones/07-binary/01-brief.md
+            summary: Root-cause and patch a toy defect.
+      - id: CSE-16-U08
+        slug: 08-purple
+        title: Integrated detection exercise
+        level: 5
+        path: docs/16-capstones/08-purple/
+        lab_id: CSE-16-U08-LAB
+        lab: Local telemetry.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U08-L01
+            slug: 01-brief
+            title: "Assessment brief: detection exercise"
+            level: 5
+            effort_hours: 10
+            status: planned
+            path: docs/16-capstones/08-purple/01-brief.md
+            summary: Pair a benign lab signal with a detection and a fix.
+      - id: CSE-16-U09
+        slug: 09-portfolio
+        title: Portfolio capstone
+        level: 5
+        path: docs/16-capstones/09-portfolio/
+        lab_id: CSE-16-U09-LAB
+        lab: Across prior labs.
+        lab_status: planned
+        lessons:
+          - id: CSE-16-U09-L01
+            slug: 01-brief
+            title: Portfolio brief
+            level: 5
+            effort_hours: 16
+            status: planned
+            path: docs/16-capstones/09-portfolio/01-brief.md
+            summary: Submit a scoped assessment portfolio with evidence and remediation.
