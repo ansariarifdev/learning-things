@@ -1,0 +1,2 @@
+# Initial generation prompt
+Read AGENTS.md, README.md, all instructions and templates. Inspect the package specifications. Create a curriculum manifest with stable unit and lesson IDs, prerequisites, outcomes, lab requirements and estimated effort. Do not generate the entire course yet. Report gaps and blockers. Once approved, generate the first selected unit, run available validation, and update the manifest. Keep all generated material inside the repository.

@@ -1,0 +1,11 @@
+# Unit quality gate
+- [ ] Prerequisites and outcomes are measurable
+- [ ] Concepts and diagrams are accurate
+- [ ] Commands and flags checked against applicable versions
+- [ ] Code builds and tests pass, or blockers documented
+- [ ] Lab isolation, scope and cleanup documented
+- [ ] Expected and observed outputs distinguished
+- [ ] Root cause, detection and remediation covered
+- [ ] References and navigation checked
+- [ ] Exercises and separate solutions present
+- [ ] Manifest and changelog updated
